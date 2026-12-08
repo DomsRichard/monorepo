@@ -1,18 +1,21 @@
-# Pipeline du monorepo : build Docker -> déploiement QA -> validation -> déploiement PRD
+# Pipeline du monorepo, façon HFR : une branche par environnement
 #
-# - Sur un push vers main, seules les applis modifiées (/toto, /titi) sont traitées.
-# - Chaque image est poussée sur GitHub Container Registry (ghcr.io) avec 3 tags :
-#     <sha>  (version exacte), qa, et prd (après validation).
-# - Le déploiement appelle le "Deploy Webhook" Coolify de chaque appli, stocké en
-#   secret d'environnement (qa / prd) : DEPLOY_HOOK_TOTO, DEPLOY_HOOK_TITI.
-#   Le jeton API Coolify est un secret du dépôt : COOLIFY_TOKEN.
-#   Sans secret, l'étape est simplement sautée : le pipeline marche quand même.
+#   branche qa   --push-->  build  -->  déploiement QA  (toto-qa, titi-qa)
+#   branche prd  --push-->  build  -->  déploiement PRD (toto, titi)
+#
+#   Passage en production :  git checkout prd ; git merge qa ; git push
+#
+# - Seules les applis modifiées (/toto, /titi) sont reconstruites.
+# - Image poussée sur ghcr.io avec 2 tags : <sha du commit> et <nom de la branche>.
+# - Coolify est appelé via le "Deploy Webhook" de chaque appli, stocké en secret
+#   de l'environnement GitHub du même nom que la branche (qa / prd) :
+#   DEPLOY_HOOK_TOTO, DEPLOY_HOOK_TITI. Jeton API : secret du dépôt COOLIFY_TOKEN.
 
 name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [qa, prd]
   workflow_dispatch:
     inputs:
       apps:
@@ -24,12 +27,14 @@ permissions:
   packages: write
 
 concurrency:
-  group: cicd-${{ github.ref }}
+  group: cicd-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   # 1. Quelles applis ont changé ?
   changes:
+    # Seules les branches qa et prd déploient
+    if: github.ref_name == 'qa' || github.ref_name == 'prd'
     runs-on: ubuntu-latest
     outputs:
       apps: ${{ steps.result.outputs.apps }}
@@ -55,7 +60,7 @@ jobs:
           else
             APPS="$CHANGED_APPS"
           fi
-          echo "Applis à traiter : $APPS"
+          echo "Branche : $GITHUB_REF_NAME — applis à traiter : $APPS"
           echo "apps=$APPS" >> "$GITHUB_OUTPUT"
 
   # 2. Build + push de l'image Docker de chaque appli modifiée
@@ -88,26 +93,26 @@ jobs:
           build-args: VERSION=${{ github.sha }}
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ env.IMAGE }}:qa
+            ${{ env.IMAGE }}:${{ github.ref_name }}
 
-  # 3. Déploiement QA (automatique)
-  deploy-qa:
+  # 3. Déploiement dans l'environnement du même nom que la branche (qa ou prd)
+  deploy:
     needs: [changes, build]
     runs-on: ubuntu-latest
-    environment: qa
+    environment: ${{ github.ref_name }}
     strategy:
-      fail-fast: false   # une appli en échec n'annule pas les autres
+      fail-fast: false
       matrix:
         app: ${{ fromJSON(needs.changes.outputs.apps) }}
     steps:
-      - name: Déployer ${{ matrix.app }} en QA (Coolify)
+      - name: Déployer ${{ matrix.app }} en ${{ github.ref_name }} (Coolify)
         env:
           HOOK: ${{ secrets[format('DEPLOY_HOOK_{0}', matrix.app)] }}
           TOKEN: ${{ secrets.COOLIFY_TOKEN }}
           APP: ${{ matrix.app }}
         run: |
           if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then
-            echo "::notice::DEPLOY_HOOK_${APP^^} (environnement qa) ou COOLIFY_TOKEN manquant : déploiement sauté."
+            echo "::notice::DEPLOY_HOOK_${APP^^} (environnement $GITHUB_REF_NAME) ou COOLIFY_TOKEN manquant : déploiement sauté."
             exit 0
           fi
           # Chemin appelé, sans le domaine ni l'uuid (pour le diagnostic)
@@ -119,55 +124,7 @@ jobs:
           fi
           echo "Réponse Coolify (HTTP $CODE) :"; cat resp.txt; echo
           if [ "$CODE" -ge 300 ]; then
-            echo "::error::Coolify a répondu HTTP $CODE pour $APP (qa)"
+            echo "::error::Coolify a répondu HTTP $CODE pour $APP ($GITHUB_REF_NAME)"
             exit 1
           fi
-          echo "::notice::$APP : déploiement QA demandé à Coolify (image :qa)"
-
-  # 4. Déploiement PRD (attend la validation manuelle configurée sur l'environnement "prd")
-  deploy-prd:
-    needs: [changes, deploy-qa]
-    runs-on: ubuntu-latest
-    environment: prd
-    strategy:
-      fail-fast: false   # une appli en échec n'annule pas les autres
-      matrix:
-        app: ${{ fromJSON(needs.changes.outputs.apps) }}
-    steps:
-      - uses: docker/setup-buildx-action@v3
-
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Promouvoir l'image testée en QA vers le tag prd
-        env:
-          APP: ${{ matrix.app }}
-        run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${APP}"
-          docker buildx imagetools create -t "$IMAGE:prd" "$IMAGE:$GITHUB_SHA"
-
-      - name: Déployer ${{ matrix.app }} en PRD (Coolify)
-        env:
-          HOOK: ${{ secrets[format('DEPLOY_HOOK_{0}', matrix.app)] }}
-          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          APP: ${{ matrix.app }}
-        run: |
-          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then
-            echo "::notice::DEPLOY_HOOK_${APP^^} (environnement prd) ou COOLIFY_TOKEN manquant : déploiement sauté."
-            exit 0
-          fi
-          echo "Chemin du webhook : $(echo "$HOOK" | sed -E 's#^https?://[^/]+##; s#\?.*##')"
-          CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK")
-          if [ "$CODE" = "405" ]; then
-            echo "GET refusé (405), nouvel essai en POST"
-            CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" "$HOOK")
-          fi
-          echo "Réponse Coolify (HTTP $CODE) :"; cat resp.txt; echo
-          if [ "$CODE" -ge 300 ]; then
-            echo "::error::Coolify a répondu HTTP $CODE pour $APP (prd)"
-            exit 1
-          fi
-          echo "::notice::$APP : déploiement PRD demandé à Coolify (image :prd)"
+          echo "::notice::$APP : déploiement $GITHUB_REF_NAME demandé à Coolify (image :$GITHUB_REF_NAME)"
