@@ -44,6 +44,9 @@ jobs:
       - uses: dorny/paths-filter@v3
         id: filter
         with:
+          # Comparer avec l'état précédent de CETTE branche (et non avec la branche
+          # par défaut), sinon un merge qa -> prd ne détecte aucun changement.
+          base: ${{ github.event.before }}
           # Pour ajouter une appli : une entrée ici + un dossier avec son Dockerfile.
           # Une modification de shared/ reconstruit toutes les applis.
           filters: |
