@@ -3,8 +3,9 @@
 # - Sur un push vers main, seules les applis modifiées (/toto, /titi) sont traitées.
 # - Chaque image est poussée sur GitHub Container Registry (ghcr.io) avec 3 tags :
 #     <sha>  (version exacte), qa, et prd (après validation).
-# - Le déploiement appelle un "deploy hook" (ex. Render) stocké en secret
-#   d'environnement : DEPLOY_HOOK_TOTO, DEPLOY_HOOK_TITI.
+# - Le déploiement appelle le "Deploy Webhook" Coolify de chaque appli, stocké en
+#   secret d'environnement (qa / prd) : DEPLOY_HOOK_TOTO, DEPLOY_HOOK_TITI.
+#   Le jeton API Coolify est un secret du dépôt : COOLIFY_TOKEN.
 #   Sans secret, l'étape est simplement sautée : le pipeline marche quand même.
 
 name: CI/CD
@@ -97,19 +98,19 @@ jobs:
       matrix:
         app: ${{ fromJSON(needs.changes.outputs.apps) }}
     steps:
-      - name: Déployer ${{ matrix.app }} en QA
+      - name: Déployer ${{ matrix.app }} en QA (Coolify)
         env:
           HOOK: ${{ secrets[format('DEPLOY_HOOK_{0}', matrix.app)] }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
           APP: ${{ matrix.app }}
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${APP}:${GITHUB_SHA}"
-          if [ -z "$HOOK" ]; then
-            echo "::notice::Pas de secret DEPLOY_HOOK_${APP^^} dans l'environnement qa : déploiement sauté. Image prête : $IMAGE"
+          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then
+            echo "::notice::DEPLOY_HOOK_${APP^^} (environnement qa) ou COOLIFY_TOKEN manquant : déploiement sauté."
             exit 0
           fi
-          IMG_PARAM=$(jq -rn --arg v "$IMAGE" '$v|@uri')
-          curl -fsS -X POST "${HOOK}&imgURL=${IMG_PARAM}"
-          echo "::notice::$APP déployé en QA ($IMAGE)"
+          curl -fsS --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK"
+          echo
+          echo "::notice::$APP : déploiement QA demandé à Coolify (image :qa)"
 
   # 4. Déploiement PRD (attend la validation manuelle configurée sur l'environnement "prd")
   deploy-prd:
@@ -135,16 +136,16 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${APP}"
           docker buildx imagetools create -t "$IMAGE:prd" "$IMAGE:$GITHUB_SHA"
 
-      - name: Déployer ${{ matrix.app }} en PRD
+      - name: Déployer ${{ matrix.app }} en PRD (Coolify)
         env:
           HOOK: ${{ secrets[format('DEPLOY_HOOK_{0}', matrix.app)] }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
           APP: ${{ matrix.app }}
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${APP}:${GITHUB_SHA}"
-          if [ -z "$HOOK" ]; then
-            echo "::notice::Pas de secret DEPLOY_HOOK_${APP^^} dans l'environnement prd : déploiement sauté. Image prête : $IMAGE"
+          if [ -z "$HOOK" ] || [ -z "$TOKEN" ]; then
+            echo "::notice::DEPLOY_HOOK_${APP^^} (environnement prd) ou COOLIFY_TOKEN manquant : déploiement sauté."
             exit 0
           fi
-          IMG_PARAM=$(jq -rn --arg v "$IMAGE" '$v|@uri')
-          curl -fsS -X POST "${HOOK}&imgURL=${IMG_PARAM}"
-          echo "::notice::$APP déployé en PRD ($IMAGE)"
+          curl -fsS --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK"
+          echo
+          echo "::notice::$APP : déploiement PRD demandé à Coolify (image :prd)"
