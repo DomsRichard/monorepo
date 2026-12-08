@@ -64,6 +64,7 @@ jobs:
     if: needs.changes.outputs.apps != '[]' && needs.changes.outputs.apps != ''
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false   # une appli en échec n'annule pas les autres
       matrix:
         app: ${{ fromJSON(needs.changes.outputs.apps) }}
     steps:
@@ -95,6 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: qa
     strategy:
+      fail-fast: false   # une appli en échec n'annule pas les autres
       matrix:
         app: ${{ fromJSON(needs.changes.outputs.apps) }}
     steps:
@@ -108,8 +110,18 @@ jobs:
             echo "::notice::DEPLOY_HOOK_${APP^^} (environnement qa) ou COOLIFY_TOKEN manquant : déploiement sauté."
             exit 0
           fi
-          curl -fsS --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK"
-          echo
+          # Chemin appelé, sans le domaine ni l'uuid (pour le diagnostic)
+          echo "Chemin du webhook : $(echo "$HOOK" | sed -E 's#^https?://[^/]+##; s#\?.*##')"
+          CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK")
+          if [ "$CODE" = "405" ]; then
+            echo "GET refusé (405), nouvel essai en POST"
+            CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" "$HOOK")
+          fi
+          echo "Réponse Coolify (HTTP $CODE) :"; cat resp.txt; echo
+          if [ "$CODE" -ge 300 ]; then
+            echo "::error::Coolify a répondu HTTP $CODE pour $APP (qa)"
+            exit 1
+          fi
           echo "::notice::$APP : déploiement QA demandé à Coolify (image :qa)"
 
   # 4. Déploiement PRD (attend la validation manuelle configurée sur l'environnement "prd")
@@ -118,6 +130,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: prd
     strategy:
+      fail-fast: false   # une appli en échec n'annule pas les autres
       matrix:
         app: ${{ fromJSON(needs.changes.outputs.apps) }}
     steps:
@@ -146,6 +159,15 @@ jobs:
             echo "::notice::DEPLOY_HOOK_${APP^^} (environnement prd) ou COOLIFY_TOKEN manquant : déploiement sauté."
             exit 0
           fi
-          curl -fsS --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK"
-          echo
+          echo "Chemin du webhook : $(echo "$HOOK" | sed -E 's#^https?://[^/]+##; s#\?.*##')"
+          CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $TOKEN" "$HOOK")
+          if [ "$CODE" = "405" ]; then
+            echo "GET refusé (405), nouvel essai en POST"
+            CODE=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" "$HOOK")
+          fi
+          echo "Réponse Coolify (HTTP $CODE) :"; cat resp.txt; echo
+          if [ "$CODE" -ge 300 ]; then
+            echo "::error::Coolify a répondu HTTP $CODE pour $APP (prd)"
+            exit 1
+          fi
           echo "::notice::$APP : déploiement PRD demandé à Coolify (image :prd)"
