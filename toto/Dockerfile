@@ -1,9 +1,12 @@
+# Build depuis la racine du dépôt (contexte "."), pour embarquer shared/
 FROM nginx:1.27-alpine
 
-# Version injectée par le pipeline (SHA du commit)
+# Injectés par le pipeline : SHA du commit et environnement (qa / prd)
 ARG VERSION=dev
+ARG ENVIRONMENT=local
 
-COPY index.html /usr/share/nginx/html/index.html
-RUN sed -i "s/__VERSION__/${VERSION}/g" /usr/share/nginx/html/index.html
+COPY shared/ /usr/share/nginx/html/shared/
+COPY toto/index.html /usr/share/nginx/html/index.html
+RUN sed -i "s/__VERSION__/${VERSION}/g; s/__ENV__/${ENVIRONMENT}/g" /usr/share/nginx/html/index.html
 
 EXPOSE 80

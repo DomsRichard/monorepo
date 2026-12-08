@@ -44,10 +44,15 @@ jobs:
       - uses: dorny/paths-filter@v3
         id: filter
         with:
-          # Pour ajouter une appli : une ligne ici + un dossier avec son Dockerfile
+          # Pour ajouter une appli : une entrée ici + un dossier avec son Dockerfile.
+          # Une modification de shared/ reconstruit toutes les applis.
           filters: |
-            toto: toto/**
-            titi: titi/**
+            toto:
+              - 'toto/**'
+              - 'shared/**'
+            titi:
+              - 'titi/**'
+              - 'shared/**'
 
       - id: result
         env:
@@ -88,9 +93,13 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: ./${{ matrix.app }}
+          # Contexte = racine du dépôt, pour que le Dockerfile puisse copier shared/
+          context: .
+          file: ./${{ matrix.app }}/Dockerfile
           push: true
-          build-args: VERSION=${{ github.sha }}
+          build-args: |
+            VERSION=${{ github.sha }}
+            ENVIRONMENT=${{ github.ref_name }}
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:${{ github.ref_name }}

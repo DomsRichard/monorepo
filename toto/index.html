@@ -2,17 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>toto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>toto · bientôt en ligne</title>
+  <meta name="description" content="toto est en construction. Revenez bientôt !">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="../shared/styles.css">
   <style>
-    body { font-family: system-ui, sans-serif; background: #eef4ff; color: #1b2a4a; display: grid; place-items: center; height: 100vh; margin: 0; }
-    .card { background: #fff; padding: 2rem 3rem; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); text-align: center; }
-    code { background: #eef; padding: .1rem .4rem; border-radius: 4px; }
+    :root {
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --bg: #eef4ff;
+      --ink: #1b2a4a;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Application toto v2</h1>
-    <p>Version : <code>__VERSION__</code></p>
-  </div>
+  <site-header name="toto" icon="rocket" env="__ENV__"></site-header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">🚧 Chantier en cours</p>
+        <h1>toto <span class="accent">décolle</span> bientôt&nbsp;!</h1>
+        <p class="lead">
+          Notre équipe (enfin&nbsp;: une grue, une mascotte casquée et beaucoup de café)
+          assemble la nouvelle version de toto. Le compte à rebours est lancé&nbsp;!
+        </p>
+        <progress-meter value="68" label="Avancement du chantier"></progress-meter>
+        <tip-rotator icon="coffee" tips="La grue fait sa pause café ☕|On visse les derniers boulons de la fusée 🔩|Contrôle technique des réacteurs en cours 🛠️|Les tests passent au vert, presque tous 😅"></tip-rotator>
+      </div>
+      <construction-scene label="toto" sign="Bientôt !"></construction-scene>
+    </section>
+
+    <section class="cards" aria-label="Ce qui arrive">
+      <feature-card icon="bolt" heading="Rapide comme une fusée">Des pages légères qui s'affichent en un clin d'œil.</feature-card>
+      <feature-card icon="palette" heading="Joli et clair">Une interface soignée, lisible sur ordinateur comme sur mobile.</feature-card>
+      <feature-card icon="shield" heading="Testé avant de partir">Chaque version passe par la QA avant d'arriver en production.</feature-card>
+    </section>
+  </main>
+
+  <site-footer name="toto" version="__VERSION__"></site-footer>
+  <script src="../shared/components.js"></script>
 </body>
 </html>

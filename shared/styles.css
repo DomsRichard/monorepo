@@ -1,0 +1,145 @@
+/* Styles communs à toutes les applis du monorepo.
+   Chaque page définit ses couleurs dans :root (--accent, --accent-soft, --bg, --ink). */
+
+:root {
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --bg: #eef4ff;
+  --ink: #1b2a4a;
+  --muted: color-mix(in srgb, var(--ink) 62%, transparent);
+  --card: #ffffff;
+  --radius: 18px;
+  --shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
+  --hazard: #f5b301;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, var(--accent-soft), transparent 60%),
+    var(--bg);
+  line-height: 1.55;
+}
+
+.wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+main.wrap { flex: 1; padding-block: 1rem 3rem; }
+
+.icon { width: 1.4rem; height: 1.4rem; flex: none; }
+
+/* ---------- En-tête ---------- */
+.site-header { padding-block: 1.25rem; }
+.site-header .wrap { display: flex; align-items: center; gap: .75rem; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; font-size: 1.2rem; text-decoration: none; color: inherit; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 12px;
+  background: var(--accent); color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.site-header .spacer { flex: 1; }
+
+/* ---------- Badge d'environnement ---------- */
+.env-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .75rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+  background: #e5e7eb; color: #374151;
+}
+.env-badge::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.env-badge[data-env="qa"]  { background: #fef3c7; color: #92400e; }
+.env-badge[data-env="prd"] { background: #dcfce7; color: #166534; }
+
+/* ---------- Héros ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem;
+  align-items: center; padding-block: 2rem 2.5rem;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin: 0 0 .75rem; padding: .3rem .75rem; border-radius: 999px;
+  background: var(--card); color: var(--accent);
+  font-weight: 600; font-size: .85rem; box-shadow: var(--shadow);
+}
+.eyebrow .icon { width: 1rem; height: 1rem; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -.02em; }
+.hero h1 .accent { color: var(--accent); }
+.lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 34rem; }
+
+/* ---------- Barre d'avancement ---------- */
+.progress { margin-bottom: 1.5rem; max-width: 30rem; }
+.progress-head { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 600; margin-bottom: .45rem; }
+.progress-track {
+  height: 14px; border-radius: 999px; overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.progress-fill {
+  height: 100%; width: 0; border-radius: inherit;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, color-mix(in srgb, var(--accent) 78%, #fff) 12px 24px);
+  background-size: 34px 34px;
+  transition: width 1.6s cubic-bezier(.2, .8, .2, 1);
+  animation: stripes 1s linear infinite;
+}
+@keyframes stripes { to { background-position: 34px 0; } }
+
+/* ---------- Astuces qui défilent ---------- */
+.tip {
+  display: flex; align-items: center; gap: .6rem;
+  max-width: 30rem; padding: .8rem 1rem; border-radius: 14px;
+  background: var(--card); box-shadow: var(--shadow); font-size: .95rem;
+}
+.tip .icon { color: var(--accent); }
+.tip-text { transition: opacity .35s ease; }
+.tip-text.is-hidden { opacity: 0; }
+
+/* ---------- Scène de chantier ---------- */
+.scene { width: 100%; height: auto; display: block; filter: drop-shadow(var(--shadow)); }
+.scene .swing { transform-origin: 300px 46px; animation: swing 3.2s ease-in-out infinite alternate; }
+.scene .cloud { animation: drift 18s linear infinite; }
+.scene .cloud.slow { animation-duration: 28s; }
+.scene .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.scene .wave { transform-origin: 112px 196px; animation: wave 1.4s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(460px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes wave { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+
+/* ---------- Cartes ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 1.4rem;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px color-mix(in srgb, var(--ink) 14%, transparent); }
+.card-icon {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border-radius: 12px; margin-bottom: .9rem;
+  background: var(--accent-soft); color: var(--accent);
+}
+.card h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.card p { margin: 0; color: var(--muted); }
+
+/* ---------- Pied de page ---------- */
+.site-footer { padding-block: 1.5rem; font-size: .85rem; color: var(--muted); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; }
+.site-footer code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: var(--card); padding: .15rem .45rem; border-radius: 6px;
+}
+
+/* ---------- Responsive & accessibilité ---------- */
+@media (max-width: 780px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1rem; }
+  .hero construction-scene { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
