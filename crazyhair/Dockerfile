@@ -6,7 +6,7 @@ ARG VERSION=dev
 ARG ENVIRONMENT=local
 
 COPY shared/ /usr/share/nginx/html/shared/
-COPY titi/index.html /usr/share/nginx/html/index.html
+COPY crazyhair/index.html /usr/share/nginx/html/index.html
 RUN sed -i "s/__VERSION__/${VERSION}/g; s/__ENV__/${ENVIRONMENT}/g" /usr/share/nginx/html/index.html
 
 EXPOSE 80

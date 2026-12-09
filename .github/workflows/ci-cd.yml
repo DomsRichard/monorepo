@@ -1,15 +1,15 @@
 # Pipeline du monorepo, façon HFR : une branche par environnement
 #
-#   branche qa   --push-->  build  -->  déploiement QA  (toto-qa, titi-qa)
-#   branche prd  --push-->  build  -->  déploiement PRD (toto, titi)
+#   branche qa   --push-->  build  -->  déploiement QA  (toto-qa, crazyhair-qa)
+#   branche prd  --push-->  build  -->  déploiement PRD (toto, crazyhair)
 #
 #   Passage en production :  git checkout prd ; git merge qa ; git push
 #
-# - Seules les applis modifiées (/toto, /titi) sont reconstruites.
+# - Seules les applis modifiées (/toto, /crazyhair) sont reconstruites.
 # - Image poussée sur ghcr.io avec 2 tags : <sha du commit> et <nom de la branche>.
 # - Coolify est appelé via le "Deploy Webhook" de chaque appli, stocké en secret
 #   de l'environnement GitHub du même nom que la branche (qa / prd) :
-#   DEPLOY_HOOK_TOTO, DEPLOY_HOOK_TITI. Jeton API : secret du dépôt COOLIFY_TOKEN.
+#   DEPLOY_HOOK_TOTO, DEPLOY_HOOK_CRAZYHAIR. Jeton API : secret du dépôt COOLIFY_TOKEN.
 
 name: CI/CD
 
@@ -19,8 +19,8 @@ on:
   workflow_dispatch:
     inputs:
       apps:
-        description: 'Applis à (re)déployer, en JSON. Ex : ["toto","titi"]'
-        default: '["toto","titi"]'
+        description: 'Applis à (re)déployer, en JSON. Ex : ["toto","crazyhair"]'
+        default: '["toto","crazyhair"]'
 
 permissions:
   contents: read
@@ -53,8 +53,8 @@ jobs:
             toto:
               - 'toto/**'
               - 'shared/**'
-            titi:
-              - 'titi/**'
+            crazyhair:
+              - 'crazyhair/**'
               - 'shared/**'
 
       - id: result

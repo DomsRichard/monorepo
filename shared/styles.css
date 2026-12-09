@@ -112,6 +112,30 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes wave { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
 
+/* Scène du salon de coiffure */
+.scene .snip-a { animation: snip-a .5s ease-in-out infinite alternate; }
+.scene .snip-b { animation: snip-b .5s ease-in-out infinite alternate; }
+.scene .hair { transform-origin: 205px 160px; animation: hair 1.6s ease-in-out infinite alternate; }
+.scene .hang { animation: swing 3s ease-in-out infinite alternate; }
+.scene .fall { transform-box: fill-box; transform-origin: center; animation: fall 2.4s ease-in infinite; opacity: 0; }
+.scene .fall.d2 { animation-delay: .8s; }
+.scene .fall.d3 { animation-delay: 1.6s; }
+.scene .neon { animation: neon 6s infinite; }
+.scene .air { animation: air .6s linear infinite; }
+@keyframes snip-a { from { transform: rotate(0); } to { transform: rotate(12deg); } }
+@keyframes snip-b { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
+@keyframes hair { from { transform: rotate(-3deg) scale(1); } to { transform: rotate(3deg) scale(1.04); } }
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-8px, 70px) rotate(50deg); }
+}
+@keyframes neon { 0%, 88%, 92%, 100% { opacity: 1; } 90% { opacity: .45; } }
+@keyframes air { to { stroke-dashoffset: -8; } }
+
+/* Titre de section */
+.section-title { font-size: 1.5rem; margin: 2.5rem 0 1rem; letter-spacing: -.01em; }
+
 /* ---------- Cartes ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
 .card {
