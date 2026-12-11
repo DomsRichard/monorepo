@@ -1,0 +1,6 @@
+# pnpm n'exécute pas les scripts d'installation des paquets sans autorisation (sécurité).
+# On autorise seulement ceux qui en ont besoin.
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true

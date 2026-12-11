@@ -48,14 +48,14 @@ jobs:
           # par défaut), sinon un merge qa -> prd ne détecte aucun changement.
           base: ${{ github.event.before }}
           # Pour ajouter une appli : une entrée ici + un dossier avec son Dockerfile.
-          # Une modification de shared/ reconstruit toutes les applis.
+          # shared/ (composants web natifs) ne sert qu'aux applis nginx comme toto.
+          # crazyhair est une appli Nuxt autonome : seul son dossier compte.
           filters: |
             toto:
               - 'toto/**'
               - 'shared/**'
             crazyhair:
               - 'crazyhair/**'
-              - 'shared/**'
 
       - id: result
         env:

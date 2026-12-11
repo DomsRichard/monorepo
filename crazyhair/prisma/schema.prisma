@@ -1,0 +1,24 @@
+// Schéma de la base pour l'appli CrazyHair.
+// Toutes les tables vont dans le schéma PostgreSQL "crazyhair" de la base "upweb".
+
+generator client {
+  provider = "prisma-client"
+  output   = "../server/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["crazyhair"]
+}
+
+// Message envoyé depuis le formulaire de contact du site
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  contact   String   @db.VarChar(150) // e-mail ou téléphone
+  message   String   @db.VarChar(2000)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_message")
+  @@schema("crazyhair")
+}

@@ -1,0 +1,17 @@
+# Dépendances et fichiers générés
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+server/generated
+
+# Secrets locaux (mot de passe de la base) : jamais dans Git
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

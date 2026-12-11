@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "CrazyHair · salon de coiffure",
+    "description": "CrazyHair, salon de coiffure : coupe, couleur, coiffage et soins. Le site arrive bientôt !"
+  },
+  "header": {
+    "home": "Accueil CrazyHair",
+    "language": "Choisir la langue"
+  },
+  "env": {
+    "title": "Environnement",
+    "qa": "QA · test",
+    "prd": "Production",
+    "local": "Local"
+  },
+  "hero": {
+    "eyebrow": "✂️ Salon de coiffure",
+    "titleStart": "CrazyHair,",
+    "titleAccent": "la coiffure qui a du peps",
+    "titleEnd": " !",
+    "lead": "Coupe, couleur, coiffage : le site du salon arrive très bientôt. Vous y trouverez nos prestations, nos horaires et comment nous joindre.",
+    "progress": "Préparation du site"
+  },
+  "tips": {
+    "t1": "On affûte les ciseaux ✂️",
+    "t2": "Brushing de la page d'accueil en cours 💨",
+    "t3": "On choisit les couleurs… du site 🎨",
+    "t4": "Petite pause café entre deux coupes ☕"
+  },
+  "scene": {
+    "sign": "Bientôt !",
+    "aria": "Salon de coiffure {label} : une mascotte aux cheveux fous dans le fauteuil, des ciseaux qui coupent, deux petits Shih Tzu (un noir et blanc, un beige clair) et un panneau « {sign} »"
+  },
+  "services": {
+    "title": "Nos prestations",
+    "cut": {
+      "title": "Coupe",
+      "text": "Une coupe qui vous ressemble, adaptée à votre style et à votre visage."
+    },
+    "color": {
+      "title": "Couleur",
+      "text": "Changement de look ou simple éclat : on trouve ensemble la bonne nuance."
+    },
+    "styling": {
+      "title": "Coiffage",
+      "text": "Brushing, mise en forme, coiffure pour une occasion : prêt à briller."
+    },
+    "care": {
+      "title": "Soins",
+      "text": "Des cheveux en pleine forme, nourris et chouchoutés."
+    }
+  },
+  "info": {
+    "title": "Infos pratiques",
+    "hours": "Horaires",
+    "address": "Adresse",
+    "booking": "Rendez-vous",
+    "soon": "Bientôt ici."
+  },
+  "contact": {
+    "title": "Nous écrire",
+    "heading": "Une question, une envie de changement ?",
+    "intro": "Laissez-nous un message, on vous recontacte dès que possible.",
+    "name": "Votre nom",
+    "contact": "E-mail ou téléphone",
+    "message": "Votre message",
+    "honeypot": "Ne pas remplir",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sent": "Merci ! Votre message est bien arrivé ✂️",
+    "error": "Oups, l'envoi n'a pas fonctionné. Réessayez dans un moment."
+  },
+  "errors": {
+    "nameMin": "Indiquez votre nom (2 caractères minimum).",
+    "nameMax": "100 caractères maximum.",
+    "contactMin": "Indiquez un e-mail ou un numéro de téléphone.",
+    "contactMax": "150 caractères maximum.",
+    "contactInvalid": "E-mail ou numéro de téléphone invalide.",
+    "messageMin": "Votre message est un peu court (10 caractères minimum).",
+    "messageMax": "2000 caractères maximum."
+  },
+  "footer": {
+    "tagline": "fait avec des ciseaux et beaucoup d'amour ✂️",
+    "version": "Version"
+  }
+}
