@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SALON, directionsUrl } from '~/utils/salon'
+
 const { t } = useI18n()
 
 useSeoMeta({
@@ -14,12 +16,6 @@ const services = [
   { key: 'styling', icon: 'dryer' },
   { key: 'care', icon: 'heart' },
 ] as const
-
-const infos = [
-  { key: 'hours', icon: 'clock' },
-  { key: 'address', icon: 'pin' },
-  { key: 'booking', icon: 'phone' },
-] as const
 </script>
 
 <template>
@@ -33,6 +29,9 @@ const infos = [
           {{ t('hero.titleStart') }} <span class="accent">{{ t('hero.titleAccent') }}</span>{{ t('hero.titleEnd') }}
         </h1>
         <p class="lead">{{ t('hero.lead') }}</p>
+        <div class="hero-actions">
+          <CallButton />
+        </div>
         <ProgressMeter :value="35" :label="t('hero.progress')" />
         <!-- :key = la langue : les astuces repartent de la première quand on change de langue -->
         <TipRotator :key="tips[0]" icon="scissors" :tips="tips" />
@@ -51,10 +50,19 @@ const infos = [
 
     <h2 class="section-title">{{ t('info.title') }}</h2>
     <section class="cards" :aria-label="t('info.title')">
-      <FeatureCard v-for="i in infos" :key="i.key" :icon="i.icon" :heading="t(`info.${i.key}`)">
-        {{ t('info.soon') }}
+      <FeatureCard icon="clock" :heading="t('info.hours')">{{ t('info.soon') }}</FeatureCard>
+      <FeatureCard icon="pin" :heading="t('info.address')">
+        <span class="card-lines">{{ SALON.name }}<br>{{ SALON.address.street }}<br>{{ SALON.address.city }}</span>
+        <a class="card-link" :href="directionsUrl" target="_blank" rel="noopener">
+          <AppIcon name="route" />{{ t('info.route') }}
+        </a>
+      </FeatureCard>
+      <FeatureCard icon="phone" :heading="t('info.booking')">
+        <span class="card-lines">{{ t('info.bookingText') }}</span>
+        <a class="card-link" :href="`tel:${SALON.phone.tel}`"><AppIcon name="phone" />{{ SALON.phone.display }}</a>
       </FeatureCard>
     </section>
+    <SalonMap />
 
     <h2 id="contact" class="section-title">{{ t('contact.title') }}</h2>
     <ContactForm />

@@ -10,6 +10,8 @@ const form = reactive<ContactInput>({ name: '', contact: '', message: '', websit
 // On garde les clés d'erreur (errors.*) : la traduction suit la langue choisie, même après coup
 const errorKeys = ref<Partial<Record<Field, string>>>({})
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
+// Formulaire replié par défaut : la plupart des clients appellent plutôt
+const open = ref(false)
 
 async function submit() {
   // 1. Vérification côté navigateur (mêmes règles que l'API)
@@ -35,13 +37,23 @@ async function submit() {
 </script>
 
 <template>
-  <section class="contact" aria-labelledby="contact">
+  <section class="contact" :class="{ open }" aria-labelledby="contact">
     <div class="contact-intro">
       <h3>{{ t('contact.heading') }}</h3>
       <p>{{ t('contact.intro') }}</p>
+      <button
+        class="btn btn-outline contact-toggle"
+        type="button"
+        :aria-expanded="open"
+        aria-controls="contact-form"
+        @click="open = !open"
+      >
+        <AppIcon :name="open ? 'close' : 'send'" />
+        {{ open ? t('contact.close') : t('contact.open') }}
+      </button>
     </div>
 
-    <form class="form" novalidate @submit.prevent="submit">
+    <form v-show="open" id="contact-form" class="form" novalidate @submit.prevent="submit">
       <div class="form-row">
         <label class="field">
           {{ t('contact.name') }}

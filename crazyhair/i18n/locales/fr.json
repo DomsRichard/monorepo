@@ -55,12 +55,22 @@
     "hours": "Horaires",
     "address": "Adresse",
     "booking": "Rendez-vous",
-    "soon": "Bientôt ici."
+    "soon": "Bientôt ici.",
+    "bookingText": "Le plus simple, par téléphone :",
+    "route": "Itinéraire",
+    "showMap": "Afficher la carte",
+    "mapTitle": "Carte : Crazy Hair à Plasselb",
+    "mapNotice": "La carte est chargée depuis Google Maps. En l'affichant, des données sont transmises à Google."
+  },
+  "call": {
+    "label": "Appeler"
   },
   "contact": {
     "title": "Nous écrire",
     "heading": "Une question, une envie de changement ?",
     "intro": "Laissez-nous un message, on vous recontacte dès que possible.",
+    "open": "Écrire un message",
+    "close": "Fermer",
     "name": "Votre nom",
     "contact": "E-mail ou téléphone",
     "message": "Votre message",
@@ -92,9 +102,9 @@
     "intro": "Vous trouverez ici quelles données personnelles nous traitons via notre site et dans quel but, conformément à la loi suisse sur la protection des données (LPD).",
     "controller": {
       "title": "Responsable",
-      "name": "Crazy Hair / Franziska Lauper]",
+      "name": "Crazy Hair / Franziska Lauper",
       "address": "15 Farnera, 1737 Plasselb",
-      "email": "FranziskaLauper@gmail.com"
+      "email": "lauperfranziska{'@'}gmail.com"
     },
     "data": {
       "title": "Quelles données",
@@ -106,7 +116,7 @@
     },
     "recipients": {
       "title": "Destinataires et communication à l'étranger",
-      "text": "Les messages sont enregistrés dans une base de données sur le serveur qui héberge ce site. À chaque nouveau message, une notification est en outre envoyée via Gmail (Google) ; Google peut aussi traiter des données aux États-Unis."
+      "text": "Les messages sont enregistrés dans une base de données sur le serveur qui héberge ce site. À chaque nouveau message, une notification est en outre envoyée via Gmail (Google) ; Google peut aussi traiter des données aux États-Unis. La carte (Google Maps) n'est chargée que si vous cliquez sur « Afficher la carte » ; ce n'est qu'à ce moment que des données comme votre adresse IP sont transmises à Google. Il en va de même pour le lien « Itinéraire »."
     },
     "retention": {
       "title": "Conservation",

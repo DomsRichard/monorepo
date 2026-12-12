@@ -55,12 +55,22 @@
     "hours": "Öffnungszeiten",
     "address": "Adresse",
     "booking": "Termine",
-    "soon": "Bald hier."
+    "soon": "Bald hier.",
+    "bookingText": "Am einfachsten per Telefon:",
+    "route": "Route planen",
+    "showMap": "Karte anzeigen",
+    "mapTitle": "Karte: Crazy Hair in Plasselb",
+    "mapNotice": "Die Karte wird von Google Maps geladen. Beim Anzeigen werden Daten an Google übermittelt."
+  },
+  "call": {
+    "label": "Jetzt anrufen"
   },
   "contact": {
     "title": "Schreiben Sie uns",
     "heading": "Eine Frage oder Lust auf Veränderung?",
     "intro": "Hinterlassen Sie uns eine Nachricht, wir melden uns so schnell wie möglich.",
+    "open": "Nachricht schreiben",
+    "close": "Schliessen",
     "name": "Ihr Name",
     "contact": "E-Mail oder Telefon",
     "message": "Ihre Nachricht",
@@ -92,9 +102,9 @@
     "intro": "Hier erfahren Sie, welche Personendaten wir über unsere Website bearbeiten und wozu – gemäss dem Schweizer Datenschutzgesetz (DSG).",
     "controller": {
       "title": "Responsable",
-      "name": "Crazy Hair / Franziska Lauper]",
+      "name": "Crazy Hair / Franziska Lauper",
       "address": "15 Farnera, 1737 Plasselb",
-      "email": "FranziskaLauper@gmail.com"
+      "email": "lauperfranziska{'@'}gmail.com"
     },
     "data": {
       "title": "Welche Daten",
@@ -106,7 +116,7 @@
     },
     "recipients": {
       "title": "Empfänger und Bekanntgabe ins Ausland",
-      "text": "Die Nachrichten werden in einer Datenbank auf dem Server gespeichert, auf dem diese Website betrieben wird. Bei jeder neuen Nachricht wird zudem eine Benachrichtigung über Gmail (Google) versendet; Google kann Daten auch in den USA bearbeiten."
+      "text": "Die Nachrichten werden in einer Datenbank auf dem Server gespeichert, auf dem diese Website betrieben wird. Bei jeder neuen Nachricht wird zudem eine Benachrichtigung über Gmail (Google) versendet; Google kann Daten auch in den USA bearbeiten. Die Karte (Google Maps) wird erst geladen, wenn Sie auf «Karte anzeigen» klicken; erst dann werden Daten wie Ihre IP-Adresse an Google übermittelt. Dasselbe gilt für den Link «Route planen»."
     },
     "retention": {
       "title": "Aufbewahrung",
