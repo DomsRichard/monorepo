@@ -260,14 +260,17 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
 .week-edit, .exception-list { list-style: none; margin: 0; padding: 0; }
 .week-edit li {
-  display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: .5rem 1rem;
+  display: grid; grid-template-columns: 8rem 1fr; align-items: start; gap: .5rem 1rem;
   padding: .6rem 0; border-bottom: 1px solid var(--accent-soft);
 }
 .week-day { font-weight: 700; }
-.ranges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-.ranges.invalid .range input { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, #fff); }
+.ranges { display: grid; gap: .45rem; }
+.ranges.invalid .time-select { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, #fff); }
+.period { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+.period-name { min-width: 6.5rem; font-size: .9rem; }
+.period-closed { min-width: 9.5rem; color: var(--muted); font-style: italic; }
 .range { display: inline-flex; align-items: center; gap: .35rem; }
-.range input, .exception-dates input {
+.time-select, .exception-dates input {
   font: inherit; color: var(--ink); padding: .4rem .5rem;
   border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 10px; background: #fff;
 }
