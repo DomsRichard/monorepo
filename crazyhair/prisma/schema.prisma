@@ -18,7 +18,21 @@ model ContactMessage {
   contact   String   @db.VarChar(150) // e-mail ou téléphone
   message   String   @db.VarChar(2000)
   createdAt DateTime @default(now()) @map("created_at")
+  handledAt DateTime? @map("handled_at") // rempli quand le message est marqué « traité » dans l'admin
 
+  @@index([createdAt(sort: Desc)])
   @@map("contact_message")
+  @@schema("crazyhair")
+}
+
+// Compte de l'espace admin (/admin). Créé avec : node scripts/admin-user.mjs <identifiant>
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(50)
+  passwordHash String    @map("password_hash") @db.VarChar(255) // scrypt, jamais le mot de passe en clair
+  createdAt    DateTime  @default(now()) @map("created_at")
+  lastLoginAt  DateTime? @map("last_login_at")
+
+  @@map("admin_user")
   @@schema("crazyhair")
 }

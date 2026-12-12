@@ -12,7 +12,8 @@
     "typecheck": "nuxt typecheck",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "admin:user": "node scripts/admin-user.mjs"
   },
   "dependencies": {
     "@nuxtjs/i18n": "^10.8.0",
@@ -21,6 +22,8 @@
     "dotenv": "^18.0.10",
     "nodemailer": "^10.6.6",
     "nuxt": "^4.6.4",
+    "nuxt-auth-utils": "^0.6.4",
+    "pg": "^8.23.1",
     "prisma": "^7.10.1",
     "vue": "^3.5.45",
     "vue-router": "^5.2.0",

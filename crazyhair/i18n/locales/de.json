@@ -65,6 +65,38 @@
   "call": {
     "label": "Jetzt anrufen"
   },
+  "admin": {
+    "login": {
+      "title": "Admin-Anmeldung",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "error": "Benutzername oder Passwort falsch.",
+      "locked": "Zu viele Versuche. Bitte in 15 Minuten erneut versuchen."
+    },
+    "logout": "Abmelden",
+    "refresh": "Aktualisieren",
+    "filter": {
+      "open": "Offen",
+      "handled": "Erledigt",
+      "all": "Alle"
+    },
+    "empty": {
+      "open": "Keine offenen Nachrichten. 🎉",
+      "handled": "Noch keine erledigten Nachrichten.",
+      "all": "Noch keine Nachrichten."
+    },
+    "messages": {
+      "title": "Nachrichten",
+      "markHandled": "Als erledigt markieren",
+      "markOpen": "Wieder öffnen",
+      "delete": "Löschen",
+      "confirmDelete": "Nachricht von {name} endgültig löschen?",
+      "handledOn": "Erledigt am {date}"
+    },
+    "loadError": "Die Nachrichten konnten nicht geladen werden.",
+    "actionError": "Das hat nicht geklappt. Bitte erneut versuchen."
+  },
   "contact": {
     "title": "Schreiben Sie uns",
     "heading": "Eine Frage oder Lust auf Veränderung?",

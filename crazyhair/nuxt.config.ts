@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: true },
 
-  modules: ['@nuxtjs/i18n'],
+  // nuxt-auth-utils : session admin dans un cookie chiffré (clé : variable NUXT_APP_SECRET)
+  modules: ['@nuxtjs/i18n', 'nuxt-auth-utils'],
 
   css: ['~/assets/css/main.css'],
 
@@ -38,6 +39,8 @@ export default defineNuxtConfig({
 
   // Valeurs lues au démarrage du conteneur (variables NUXT_PUBLIC_APP_ENV / NUXT_PUBLIC_APP_VERSION)
   runtimeConfig: {
+    // Session admin : reste connecté 12 h après la dernière connexion
+    session: { maxAge: 60 * 60 * 12 },
     public: {
       appEnv: 'local',
       appVersion: 'dev',

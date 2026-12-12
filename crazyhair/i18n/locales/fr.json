@@ -65,6 +65,38 @@
   "call": {
     "label": "Appeler"
   },
+  "admin": {
+    "login": {
+      "title": "Connexion admin",
+      "username": "Identifiant",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "error": "Identifiant ou mot de passe incorrect.",
+      "locked": "Trop de tentatives. Réessayez dans 15 minutes."
+    },
+    "logout": "Se déconnecter",
+    "refresh": "Actualiser",
+    "filter": {
+      "open": "À traiter",
+      "handled": "Traités",
+      "all": "Tous"
+    },
+    "empty": {
+      "open": "Aucun message à traiter. 🎉",
+      "handled": "Aucun message traité pour l'instant.",
+      "all": "Aucun message pour l'instant."
+    },
+    "messages": {
+      "title": "Messages",
+      "markHandled": "Marquer comme traité",
+      "markOpen": "Remettre à traiter",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer définitivement le message de {name} ?",
+      "handledOn": "Traité le {date}"
+    },
+    "loadError": "Impossible de charger les messages.",
+    "actionError": "Ça n'a pas fonctionné. Réessayez."
+  },
   "contact": {
     "title": "Nous écrire",
     "heading": "Une question, une envie de changement ?",
