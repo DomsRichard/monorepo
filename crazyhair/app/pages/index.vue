@@ -8,7 +8,7 @@ useSeoMeta({
   description: () => t('meta.description'),
 })
 
-const tips = computed(() => ['t1', 't2', 't3'].map((key) => t(`tips.${key}`)))
+const tips = computed(() => ['t1', 't2', 't3', 't4'].map((key) => t(`tips.${key}`)))
 
 const services = [
   { key: 'cut', icon: 'scissors' },
