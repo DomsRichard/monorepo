@@ -50,7 +50,7 @@ const services = [
 
     <h2 class="section-title">{{ t('info.title') }}</h2>
     <section class="cards" :aria-label="t('info.title')">
-      <FeatureCard icon="clock" :heading="t('info.hours')">{{ t('info.soon') }}</FeatureCard>
+      <OpeningHoursCard />
       <FeatureCard icon="pin" :heading="t('info.address')">
         <span class="card-lines">{{ SALON.name }}<br>{{ SALON.address.street }}<br>{{ SALON.address.city }}</span>
         <a class="card-link" :href="directionsUrl" target="_blank" rel="noopener">

@@ -25,6 +25,38 @@ model ContactMessage {
   @@schema("crazyhair")
 }
 
+// Horaires habituels : une ligne par jour (1 = lundi … 7 = dimanche).
+// Une ou deux plages (pause de midi). Toutes les heures vides = fermé ce jour-là.
+model OpeningHours {
+  weekday   Int      @id @db.SmallInt
+  open1     String?  @db.VarChar(5) // "08:30"
+  close1    String?  @db.VarChar(5)
+  open2     String?  @db.VarChar(5)
+  close2    String?  @db.VarChar(5)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("opening_hours")
+  @@schema("crazyhair")
+}
+
+// Exception pour une date ou une période (vacances, jour férié, semaine spéciale).
+// Prioritaire sur les horaires habituels. Heures vides = fermé.
+model OpeningException {
+  id        Int      @id @default(autoincrement())
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+  label     String   @default("") @db.VarChar(60) // ex. « Ferien », affiché sur le site
+  open1     String?  @db.VarChar(5)
+  close1    String?  @db.VarChar(5)
+  open2     String?  @db.VarChar(5)
+  close2    String?  @db.VarChar(5)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([endDate])
+  @@map("opening_exception")
+  @@schema("crazyhair")
+}
+
 // Compte de l'espace admin (/admin). Créé avec : node scripts/admin-user.mjs <identifiant>
 model AdminUser {
   id           Int       @id @default(autoincrement())

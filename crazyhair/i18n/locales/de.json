@@ -65,7 +65,42 @@
   "call": {
     "label": "Jetzt anrufen"
   },
+  "hours": {
+    "openUntil": "Jetzt geöffnet · bis {time} Uhr",
+    "opensAt": "Jetzt geschlossen · öffnet um {time} Uhr",
+    "closedNow": "Heute geschlossen",
+    "closed": "geschlossen",
+    "closedPeriod": "Geschlossen",
+    "special": "Spezielle Öffnungszeiten"
+  },
   "admin": {
+    "nav": {
+      "messages": "Nachrichten",
+      "hours": "Öffnungszeiten"
+    },
+    "hours": {
+      "title": "Öffnungszeiten",
+      "weekly": "Normale Woche",
+      "weeklyHelp": "Gilt jede Woche, ausser an den Ausnahmen unten. Änderungen sind sofort auf der Website sichtbar.",
+      "open": "geöffnet",
+      "from": "von",
+      "to": "bis",
+      "lunchBreak": "Mittagspause",
+      "save": "Speichern",
+      "saved": "Gespeichert ✓",
+      "invalid": "Bitte die Zeiten prüfen: Die Endzeit muss nach der Startzeit liegen.",
+      "exceptions": "Ausnahmen",
+      "exceptionsHelp": "Ferien, Feiertage oder eine Woche mit anderen Zeiten. Vergangene Ausnahmen verschwinden automatisch.",
+      "noExceptions": "Keine Ausnahmen geplant.",
+      "addException": "Ausnahme hinzufügen",
+      "startDate": "Vom",
+      "endDate": "Bis und mit",
+      "label": "Hinweis (optional)",
+      "labelPlaceholder": "z. B. Ferien",
+      "add": "Hinzufügen",
+      "overlap": "Für diese Tage gibt es schon eine Ausnahme. Bitte zuerst löschen.",
+      "confirmDelete": "Diese Ausnahme löschen?"
+    },
     "login": {
       "title": "Admin-Anmeldung",
       "username": "Benutzername",

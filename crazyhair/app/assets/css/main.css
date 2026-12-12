@@ -243,9 +243,60 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .admin-login { display: grid; place-items: center; min-height: 60vh; }
 .admin-login .form { width: min(100%, 24rem); padding: 1.75rem; }
 .admin-login h1 { margin: 0 0 .25rem; font-size: 1.4rem; }
-.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1.25rem; }
-.admin-bar h1 { margin: 0; font-size: 1.6rem; flex: 1; }
+.admin-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+.admin-nav a {
+  color: var(--ink); font-weight: 700; text-decoration: none;
+  padding: .35rem 0; border-bottom: 3px solid transparent;
+}
+.admin-nav a.active { color: var(--accent); border-color: var(--accent); }
+.admin-nav .spacer { flex: 1; }
+.admin-title { margin: 0 0 1.25rem; font-size: 1.6rem; }
 .admin-user { color: var(--muted); font-size: .9rem; }
+.admin-section { margin-bottom: 1.5rem; }
+.admin-section:hover { transform: none; }
+.admin-section h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.admin-section h3 { margin: 0; font-size: 1rem; }
+.admin-help { margin: 0 0 1rem !important; font-size: .9rem; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+.week-edit, .exception-list { list-style: none; margin: 0; padding: 0; }
+.week-edit li {
+  display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: .5rem 1rem;
+  padding: .6rem 0; border-bottom: 1px solid var(--accent-soft);
+}
+.week-day { font-weight: 700; }
+.ranges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.ranges.invalid .range input { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, #fff); }
+.range { display: inline-flex; align-items: center; gap: .35rem; }
+.range input, .exception-dates input {
+  font: inherit; color: var(--ink); padding: .4rem .5rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 10px; background: #fff;
+}
+.switch { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; cursor: pointer; min-width: 7rem; }
+.switch.small { font-weight: 400; font-size: .88rem; color: var(--muted); min-width: 0; }
+.switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.exception-list li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+  padding: .6rem 0; border-bottom: 1px solid var(--accent-soft);
+}
+.exception-what { flex: 1; color: var(--muted); }
+.exception-form { display: grid; gap: .9rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 2px dashed var(--accent-soft); }
+.exception-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+
+/* ---------- Carte horaires (site) ---------- */
+.hours-now { display: flex; align-items: center; gap: .45rem; margin: 0 0 .6rem !important; font-weight: 700; font-size: .92rem; }
+.hours-now.open { color: var(--success) !important; }
+.hours-now.closed { color: var(--danger) !important; }
+.hours-dot { width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; flex: none; }
+.hours-week { list-style: none; margin: 0; padding: 0; font-size: .9rem; color: var(--muted); }
+.hours-week li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .5rem; padding: .12rem .35rem; border-radius: 6px; }
+.hours-week li.today { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.hours-week li.exception span:last-child { color: var(--accent); }
+.hours-day { text-transform: capitalize; }
+.hours-label {
+  display: inline-block; margin-left: .3rem; padding: 0 .4rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: .75rem; font-weight: 700;
+}
+.hours-upcoming { margin: .6rem 0 0 !important; font-size: .85rem; }
 .admin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
 .admin-tabs button {
   font: inherit; font-weight: 600; cursor: pointer; color: var(--ink);
@@ -304,6 +355,7 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
   .btn-call { width: 100%; justify-content: center; }
   .card .btn-call { width: auto; }
   .map-frame { height: 260px; }
+  .week-edit li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

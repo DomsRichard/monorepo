@@ -3,7 +3,6 @@ definePageMeta({ middleware: 'admin' })
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { user, clear } = useUserSession()
 
 useSeoMeta({ title: () => `${t('admin.messages.title')} · CrazyHair`, robots: 'noindex, nofollow' })
 
@@ -56,13 +55,6 @@ function remove(id: number, name: string) {
   act(id, () => $fetch(`/api/admin/messages/${id}`, { method: 'DELETE' }))
 }
 
-async function logout() {
-  await $fetch('/api/admin/logout', { method: 'POST' })
-  await clear()
-  // Retour à la page d'accueil du site, dans la langue en cours
-  await navigateTo(localePath('/'))
-}
-
 // Session expirée pendant que la page est ouverte : retour à la connexion
 watch(error, (e) => {
   if (e?.statusCode === 401) navigateTo(localePath('/admin/login'))
@@ -73,11 +65,7 @@ watch(error, (e) => {
   <SiteHeader name="CrazyHair" icon="scissors" />
 
   <main class="wrap admin">
-    <div class="admin-bar">
-      <h1>{{ t('admin.messages.title') }}</h1>
-      <span class="admin-user">{{ user?.username }}</span>
-      <button class="btn btn-outline small" type="button" @click="logout">{{ t('admin.logout') }}</button>
-    </div>
+    <AdminBar :title="t('admin.messages.title')" />
 
     <div class="admin-tabs" role="tablist">
       <button

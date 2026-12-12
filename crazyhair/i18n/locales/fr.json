@@ -65,7 +65,42 @@
   "call": {
     "label": "Appeler"
   },
+  "hours": {
+    "openUntil": "Ouvert maintenant · jusqu'à {time}",
+    "opensAt": "Fermé pour l'instant · ouvre à {time}",
+    "closedNow": "Fermé aujourd'hui",
+    "closed": "fermé",
+    "closedPeriod": "Fermé",
+    "special": "Horaires spéciaux"
+  },
   "admin": {
+    "nav": {
+      "messages": "Messages",
+      "hours": "Horaires"
+    },
+    "hours": {
+      "title": "Horaires",
+      "weekly": "Semaine normale",
+      "weeklyHelp": "S'applique chaque semaine, sauf aux exceptions ci-dessous. Les changements sont visibles tout de suite sur le site.",
+      "open": "ouvert",
+      "from": "de",
+      "to": "à",
+      "lunchBreak": "Pause de midi",
+      "save": "Enregistrer",
+      "saved": "Enregistré ✓",
+      "invalid": "Vérifiez les heures : la fin doit être après le début.",
+      "exceptions": "Exceptions",
+      "exceptionsHelp": "Vacances, jours fériés ou une semaine avec d'autres horaires. Les exceptions passées disparaissent toutes seules.",
+      "noExceptions": "Aucune exception prévue.",
+      "addException": "Ajouter une exception",
+      "startDate": "Du",
+      "endDate": "Au (inclus)",
+      "label": "Mention (facultatif)",
+      "labelPlaceholder": "ex. Vacances",
+      "add": "Ajouter",
+      "overlap": "Une exception existe déjà pour ces jours. Supprimez-la d'abord.",
+      "confirmDelete": "Supprimer cette exception ?"
+    },
     "login": {
       "title": "Connexion admin",
       "username": "Identifiant",
