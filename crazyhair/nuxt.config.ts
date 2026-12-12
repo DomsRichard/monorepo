@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import pkg from './package.json'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: true },
@@ -37,13 +39,16 @@ export default defineNuxtConfig({
     },
   },
 
-  // Valeurs lues au démarrage du conteneur (variables NUXT_PUBLIC_APP_ENV / NUXT_PUBLIC_APP_VERSION)
+  // Valeurs lues au démarrage du conteneur (variables NUXT_PUBLIC_APP_ENV / NUXT_PUBLIC_APP_COMMIT)
   runtimeConfig: {
     // Session admin : reste connecté 12 h après la dernière connexion
     session: { maxAge: 60 * 60 * 12 },
     public: {
       appEnv: 'local',
-      appVersion: 'dev',
+      // Version lisible : champ "version" de package.json (1.0.0, 1.0.1…), figée au build
+      appVersion: pkg.version,
+      // Commit Git exact, fourni par le pipeline (variable NUXT_PUBLIC_APP_COMMIT, voir Dockerfile)
+      appCommit: 'dev',
     },
   },
 })

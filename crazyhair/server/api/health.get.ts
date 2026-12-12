@@ -1,6 +1,7 @@
 // GET /api/health : l'appli tourne-t-elle, et la base répond-elle ?
 export default defineEventHandler(async () => {
-  const version = useRuntimeConfig().public.appVersion
+  const { appVersion, appCommit } = useRuntimeConfig().public
+  const version = `${appVersion} (${appCommit.slice(0, 7)})`
   if (!process.env.DATABASE_URL) return { status: 'ok', database: 'not-configured', version }
 
   try {

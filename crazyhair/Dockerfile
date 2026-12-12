@@ -23,7 +23,7 @@ ARG ENVIRONMENT=local
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000 \
-    NUXT_PUBLIC_APP_VERSION=${VERSION} \
+    NUXT_PUBLIC_APP_COMMIT=${VERSION} \
     NUXT_PUBLIC_APP_ENV=${ENVIRONMENT}
 
 COPY --from=build --chown=node:node /app/.output ./.output
