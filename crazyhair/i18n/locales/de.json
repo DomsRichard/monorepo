@@ -124,7 +124,8 @@
   "footer": {
     "tagline": "mit Scheren und viel Liebe gemacht ✂️",
     "version": "Version",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "admin": "Admin"
   },
   "privacy": {
     "notice": "Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten.",

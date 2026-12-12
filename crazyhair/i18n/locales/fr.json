@@ -124,7 +124,8 @@
   "footer": {
     "tagline": "fait avec des ciseaux et beaucoup d'amour ✂️",
     "version": "Version",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "admin": "Admin"
   },
   "privacy": {
     "notice": "Nous utilisons vos informations uniquement pour répondre à votre demande.",

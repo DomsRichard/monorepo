@@ -14,6 +14,8 @@ const year = new Date().getFullYear()
       <span>© {{ year }} {{ name }}<template v-if="tagline"> · {{ tagline }}</template></span>
       <span class="footer-links">
         <NuxtLink :to="localePath('privacy')">{{ t('footer.privacy') }}</NuxtLink>
+        <!-- Accès discret à l'espace admin (rel nofollow : les moteurs de recherche ne le suivent pas) -->
+        <NuxtLink class="footer-admin" :to="localePath('/admin')" rel="nofollow">{{ t('footer.admin') }}</NuxtLink>
         <span>{{ t('footer.version') }} <code :title="version">{{ short }}</code></span>
       </span>
     </div>

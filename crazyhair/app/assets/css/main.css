@@ -271,7 +271,8 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 
 .form-privacy { margin: 0; font-size: .82rem; color: var(--muted); }
 .form-privacy a, .footer-links a { color: var(--accent); }
-.footer-links { display: inline-flex; gap: 1.25rem; align-items: center; }
+.footer-links { display: inline-flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.footer-links a.footer-admin { color: var(--muted); }
 
 /* ---------- Page de texte (confidentialité) ---------- */
 .prose { max-width: 46rem; }

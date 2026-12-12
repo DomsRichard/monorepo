@@ -59,7 +59,8 @@ function remove(id: number, name: string) {
 async function logout() {
   await $fetch('/api/admin/logout', { method: 'POST' })
   await clear()
-  await navigateTo(localePath('/admin/login'))
+  // Retour à la page d'accueil du site, dans la langue en cours
+  await navigateTo(localePath('/'))
 }
 
 // Session expirée pendant que la page est ouverte : retour à la connexion
