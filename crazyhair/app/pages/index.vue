@@ -32,7 +32,6 @@ const services = [
         <div class="hero-actions">
           <CallButton />
         </div>
-        <ProgressMeter :value="35" :label="t('hero.progress')" />
         <!-- :key = la langue : les astuces repartent de la première quand on change de langue -->
         <TipRotator :key="tips[0]" icon="scissors" :tips="tips" />
       </div>

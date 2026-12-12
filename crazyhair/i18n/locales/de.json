@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CrazyHair · Coiffeursalon",
-    "description": "CrazyHair, Ihr Coiffeursalon: Schnitt, Farbe, Styling und Pflege. Die Website ist bald online!"
+    "description": "CrazyHair, Ihr Coiffeursalon in Plasselb: Schnitt, Farbe, Styling und Pflege. Termine einfach per Telefon."
   },
   "header": {
     "home": "Zur Startseite von CrazyHair",
@@ -18,18 +18,17 @@
     "titleStart": "CrazyHair –",
     "titleAccent": "Frisuren mit Pfiff",
     "titleEnd": "!",
-    "lead": "Schnitt, Farbe, Styling: Die Website des Salons ist bald online. Hier finden Sie dann unsere Leistungen, Öffnungszeiten und wie Sie uns erreichen.",
-    "progress": "Website in Vorbereitung"
+    "lead": "Schnitt, Farbe, Styling und Pflege in Plasselb. Für einen Termin rufen Sie am besten direkt an."
   },
   "tips": {
-    "t1": "Wir schleifen die Scheren ✂️",
-    "t2": "Die Startseite wird gerade geföhnt 💨",
-    "t3": "Wir wählen die Farben… der Website 🎨",
-    "t4": "Kurze Kaffeepause zwischen zwei Schnitten ☕"
+    "t1": "Frisch geschliffene Scheren ✂️",
+    "t2": "Der Föhn läuft, der Kaffee auch ☕",
+    "t3": "Lust auf eine neue Farbe? 🎨",
+    "t4": "Die zwei Shih Tzus sagen Hallo 🐶"
   },
   "scene": {
-    "sign": "Bald da!",
-    "aria": "Coiffeursalon {label}: ein Maskottchen mit verrückten Haaren im Stuhl, schneidende Scheren, zwei kleine Shih Tzus (einer schwarz-weiss, einer hellbeige) und ein Schild «{sign}»"
+    "sign": "Grüezi!",
+    "aria": "Coiffeursalon {label}: ein Maskottchen mit verrückten Haaren im Stuhl, schneidende Scheren, zwei kleine Shih Tzus (einer fast ganz schwarz, einer hellbeige) und ein Schild «{sign}»"
   },
   "services": {
     "title": "Unsere Leistungen",

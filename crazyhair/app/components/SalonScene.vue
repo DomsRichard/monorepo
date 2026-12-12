@@ -11,19 +11,18 @@ const labelSize = computed(() => Math.min(26, Math.floor(230 / Math.max(props.la
 const clipId = useId()
 const { t } = useI18n()
 
-// Les deux Shih Tzu du salon (dessinés de profil, tournés vers la droite)
+// Les deux Shih Tzu du salon, assis de face devant la desserte.
+// Dessinés autour de (0,0) = milieu du bas (le sol), la queue part à droite.
 const dogs = [
   {
     key: 'beige',
-    transform: 'translate(250 194) scale(.95)', // côte à côte à droite du fauteuil, ils se regardent
-    coat: '#f3dfb8', ears: '#dcb985', muzzle: '#fbf1dc', tail: '#e8cc98',
-    saddle: null, eyePatch: null, delay: '0s',
+    transform: 'translate(270 228) scale(-.95 .95)', // retourné : queue vers l'extérieur (à gauche)
+    coat: '#ecd3a4', dark: '#c9965a', white: '#fdf6e8', delay: '0s',
   },
   {
-    key: 'noir-blanc',
-    transform: 'translate(352 194) scale(-.95 .95)', // retourné : regarde le beige
-    coat: '#f8fafc', ears: '#1f2937', muzzle: '#ffffff', tail: '#1f2937',
-    saddle: '#1f2937', eyePatch: '#1f2937', delay: '.6s',
+    key: 'noir',
+    transform: 'translate(323 228) scale(.95)', // presque tout noir : blanc seulement sur la face, le poitrail et les pattes
+    coat: '#262b36', dark: '#14171f', white: '#f8fafc', delay: '.6s',
   },
 ]
 </script>
@@ -111,31 +110,56 @@ const dogs = [
       <rect x="330" y="172" width="8" height="8" rx="2" fill="#374151" />
       <path class="air" d="M378 160h12M378 164h16M378 168h12" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
 
-      <!-- deux Shih Tzu, pelage long jusqu'au sol, nœud rose sur la tête -->
-      <g v-for="d in dogs" :key="d.key" :transform="d.transform" stroke="#000" stroke-opacity=".12" stroke-width="1">
-        <!-- queue en panache qui remue -->
-        <path class="wag" :style="{ animationDelay: d.delay }" d="M9 15q-9-9 0-15q8 3 3 14z" :fill="d.tail" />
-        <!-- corps, frange du pelage en festons -->
+      <!-- deux Shih Tzu assis de face : long pelage, oreilles tombantes, nœud rose sur la tête -->
+      <g v-for="d in dogs" :key="d.key" :transform="d.transform" stroke="#000" stroke-opacity=".14" stroke-width="1">
+        <!-- ombre au sol -->
+        <ellipse cx="0" cy="0" rx="17" ry="2.2" fill="#000" opacity=".08" stroke="none" />
+        <!-- queue en panache qui remue (derrière le corps) -->
         <path
-          d="M6 17q0-9 12-9h14q10 0 10 9v13q-3 5-6 0q-3 5-6 0q-3 5-6 0q-3 5-6 0q-3 5-6 0q-3 5-6 0z"
+          class="wag"
+          :style="{ animationDelay: d.delay, transformOrigin: '10% 95%' }"
+          d="M9-9q13-1 15-15q1-8-5-10q2 8-3 14q-4 5-9 5z"
           :fill="d.coat"
         />
-        <path v-if="d.saddle" d="M15 8.6h15q6 0 8.5 6h-26q0-6 2.5-6z" :fill="d.saddle" stroke="none" />
+        <!-- corps assis, pelage qui tombe jusqu'au sol en festons -->
+        <path
+          d="M-13 0q-3-10 0-20q3-8 13-8q10 0 13 8q3 10 0 20q-2.2 3-4.3 0q-2.2 3-4.3 0q-2.2 3-4.4 0q-2.2 3-4.3 0q-2.2 3-4.3 0q-2.2 3-4.4 0z"
+          :fill="d.coat"
+        />
+        <!-- poitrail blanc -->
+        <path d="M-7-26q7 4 14 0q1 10-3 18q-4 3-8 0q-4-8-3-18z" :fill="d.white" stroke="none" />
+        <!-- pattes avant -->
+        <path d="M0-9v8" stroke="#000" stroke-opacity=".2" />
+        <ellipse cx="-5" cy="-1" rx="3.8" ry="2.3" :fill="d.white" />
+        <ellipse cx="5" cy="-1" rx="3.8" ry="2.3" :fill="d.white" />
         <!-- tête qui penche un peu -->
-        <g class="tilt" :style="{ animationDelay: d.delay }">
-          <ellipse cx="35" cy="16" rx="4" ry="8.5" :fill="d.ears" />
-          <circle cx="43" cy="10" r="9" :fill="d.coat" />
-          <ellipse v-if="d.eyePatch" cx="43.5" cy="8" rx="3.4" ry="3" :fill="d.eyePatch" stroke="none" />
-          <ellipse cx="47" cy="13.5" rx="5" ry="4" :fill="d.muzzle" />
-          <ellipse cx="48.5" cy="16" rx="3.4" ry="7" :fill="d.ears" />
-          <circle class="eye" cx="43.5" cy="8" r="1.6" fill="#1f2937" stroke="none" />
-          <circle cx="44" cy="7.4" r=".5" fill="#fff" stroke="none" />
-          <circle class="eye" cx="48.4" cy="8.2" r="1.3" fill="#1f2937" stroke="none" />
-          <circle cx="51.6" cy="12.2" r="1.7" fill="#1f2937" stroke="none" />
-          <path d="M49 15.5q1.5 1.3 3 0" fill="none" stroke="#1f2937" stroke-opacity=".7" />
-          <!-- petit nœud rose -->
-          <path d="M38.5-1.5l4 2.5-4 2.5zM47.5-1.5l-4 2.5 4 2.5z" style="fill: var(--accent)" stroke="none" />
-          <circle cx="43" cy="1" r="1.6" style="fill: var(--accent)" stroke="none" />
+        <g class="tilt" :style="{ animationDelay: d.delay, transformOrigin: '50% 95%' }">
+          <circle cx="0" cy="-33" r="11.5" :fill="d.coat" />
+          <!-- liste blanche du front au museau -->
+          <path d="M-2.4-44.2q2.4-1 4.8 0l1.8 10h-8.4z" :fill="d.white" stroke="none" />
+          <ellipse cx="0" cy="-27.6" rx="7.2" ry="5.4" :fill="d.white" />
+          <!-- longues oreilles tombantes -->
+          <ellipse cx="-11" cy="-29" rx="4.8" ry="10.8" transform="rotate(14 -11 -29)" :fill="d.dark" />
+          <ellipse cx="11" cy="-29" rx="4.8" ry="10.8" transform="rotate(-14 11 -29)" :fill="d.dark" />
+          <!-- yeux ronds avec reflet -->
+          <circle cx="-4.6" cy="-34" r="3.1" fill="#fff" />
+          <circle cx="4.6" cy="-34" r="3.1" fill="#fff" />
+          <circle class="eye" cx="-4.6" cy="-34" r="2.2" fill="#1f2937" stroke="none" />
+          <circle class="eye" cx="4.6" cy="-34" r="2.2" fill="#1f2937" stroke="none" />
+          <circle cx="-3.9" cy="-34.8" r=".75" fill="#fff" stroke="none" />
+          <circle cx="5.3" cy="-34.8" r=".75" fill="#fff" stroke="none" />
+          <!-- truffe, bouche, petite langue -->
+          <ellipse cx="0" cy="-29.4" rx="2.5" ry="1.8" fill="#111827" stroke="none" />
+          <circle cx="-.7" cy="-30" r=".5" fill="#fff" opacity=".7" stroke="none" />
+          <path d="M-1.3-25.9q1.3 3.6 2.6 0z" fill="#f472b6" stroke="none" />
+          <path d="M-2.8-26.6q1.4 1.5 2.8 0q1.4 1.5 2.8 0" fill="none" stroke="#1f2937" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round" />
+          <!-- toupet et nœud rose -->
+          <ellipse cx="0" cy="-44.6" rx="3.4" ry="2.6" :fill="d.dark" />
+          <!-- liseré blanc : le nœud reste visible devant la bande rose de la desserte -->
+          <g style="fill: var(--accent)" stroke="#fff" stroke-opacity="1" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke">
+            <path d="M-5.6-48.4l4.4 2.8-4.4 2.8zM5.6-48.4l-4.4 2.8 4.4 2.8z" />
+            <circle cx="0" cy="-45.6" r="1.8" />
+          </g>
         </g>
       </g>
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CrazyHair · salon de coiffure",
-    "description": "CrazyHair, salon de coiffure : coupe, couleur, coiffage et soins. Le site arrive bientôt !"
+    "description": "CrazyHair, salon de coiffure à Plasselb : coupe, couleur, coiffage et soins. Rendez-vous par téléphone."
   },
   "header": {
     "home": "Accueil CrazyHair",
@@ -18,18 +18,17 @@
     "titleStart": "CrazyHair,",
     "titleAccent": "la coiffure qui a du peps",
     "titleEnd": " !",
-    "lead": "Coupe, couleur, coiffage : le site du salon arrive très bientôt. Vous y trouverez nos prestations, nos horaires et comment nous joindre.",
-    "progress": "Préparation du site"
+    "lead": "Coupe, couleur, coiffage et soins à Plasselb. Pour un rendez-vous, le plus simple est d'appeler."
   },
   "tips": {
-    "t1": "On affûte les ciseaux ✂️",
-    "t2": "Brushing de la page d'accueil en cours 💨",
-    "t3": "On choisit les couleurs… du site 🎨",
-    "t4": "Petite pause café entre deux coupes ☕"
+    "t1": "Ciseaux fraîchement affûtés ✂️",
+    "t2": "Le séchoir chauffe, le café aussi ☕",
+    "t3": "Envie d'une nouvelle couleur ? 🎨",
+    "t4": "Les deux Shih Tzu vous disent bonjour 🐶"
   },
   "scene": {
-    "sign": "Bientôt !",
-    "aria": "Salon de coiffure {label} : une mascotte aux cheveux fous dans le fauteuil, des ciseaux qui coupent, deux petits Shih Tzu (un noir et blanc, un beige clair) et un panneau « {sign} »"
+    "sign": "Bonjour !",
+    "aria": "Salon de coiffure {label} : une mascotte aux cheveux fous dans le fauteuil, des ciseaux qui coupent, deux petits Shih Tzu (un presque tout noir, un beige clair) et un panneau « {sign} »"
   },
   "services": {
     "title": "Nos prestations",
