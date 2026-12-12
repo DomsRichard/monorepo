@@ -4,6 +4,7 @@ import { contactSchema, type ContactInput } from '~~/shared/schemas/contact'
 type Field = 'name' | 'contact' | 'message'
 
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 
 const form = reactive<ContactInput>({ name: '', contact: '', message: '', website: '' })
 // On garde les clés d'erreur (errors.*) : la traduction suit la langue choisie, même après coup
@@ -70,6 +71,11 @@ async function submit() {
         <AppIcon name="send" />
         {{ status === 'sending' ? t('contact.sending') : t('contact.send') }}
       </button>
+
+      <p class="form-privacy">
+        {{ t('privacy.notice') }}
+        <NuxtLink :to="localePath('privacy')">{{ t('privacy.link') }}</NuxtLink>.
+      </p>
 
       <p v-if="status === 'sent'" class="form-status ok" role="status">{{ t('contact.sent') }}</p>
       <p v-else-if="status === 'error'" class="form-status ko" role="alert">{{ t('contact.error') }}</p>

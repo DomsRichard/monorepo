@@ -81,6 +81,45 @@
   },
   "footer": {
     "tagline": "fait avec des ciseaux et beaucoup d'amour ✂️",
-    "version": "Version"
+    "version": "Version",
+    "privacy": "Confidentialité"
+  },
+  "privacy": {
+    "notice": "Nous utilisons vos informations uniquement pour répondre à votre demande.",
+    "link": "En savoir plus dans la déclaration de confidentialité",
+    "title": "Déclaration de confidentialité",
+    "back": "Retour à l'accueil",
+    "intro": "Vous trouverez ici quelles données personnelles nous traitons via notre site et dans quel but, conformément à la loi suisse sur la protection des données (LPD).",
+    "controller": {
+      "title": "Responsable",
+      "name": "Crazy Hair / Franziska Lauper]",
+      "address": "15 Farnera, 1737 Plasselb",
+      "email": "FranziskaLauper@gmail.com"
+    },
+    "data": {
+      "title": "Quelles données",
+      "text": "Lorsque vous utilisez le formulaire de contact, nous enregistrons votre nom, votre adresse e-mail ou votre numéro de téléphone, votre message, la langue de la page ainsi que la date et l'heure de la demande."
+    },
+    "purpose": {
+      "title": "Dans quel but",
+      "text": "Nous utilisons ces données uniquement pour répondre à votre demande. Nous n'envoyons pas de publicité et ne vendons ni ne louons vos données."
+    },
+    "recipients": {
+      "title": "Destinataires et communication à l'étranger",
+      "text": "Les messages sont enregistrés dans une base de données sur le serveur qui héberge ce site. À chaque nouveau message, une notification est en outre envoyée via Gmail (Google) ; Google peut aussi traiter des données aux États-Unis."
+    },
+    "retention": {
+      "title": "Conservation",
+      "text": "Nous conservons votre message aussi longtemps que nécessaire pour traiter votre demande, puis nous le supprimons."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "text": "Ce site n'utilise qu'un seul cookie, qui retient la langue choisie. Aucun suivi, aucun cookie d'analyse ni de publicité."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "text": "Vous pouvez à tout moment demander à consulter vos données, à les faire rectifier ou supprimer. Écrivez-nous pour cela à l'adresse indiquée ci-dessus."
+    },
+    "updated": "Mise à jour : décembre 2026"
   }
 }

@@ -81,6 +81,45 @@
   },
   "footer": {
     "tagline": "mit Scheren und viel Liebe gemacht ✂️",
-    "version": "Version"
+    "version": "Version",
+    "privacy": "Datenschutz"
+  },
+  "privacy": {
+    "notice": "Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten.",
+    "link": "Mehr dazu in der Datenschutzerklärung",
+    "title": "Datenschutzerklärung",
+    "back": "Zurück zur Startseite",
+    "intro": "Hier erfahren Sie, welche Personendaten wir über unsere Website bearbeiten und wozu – gemäss dem Schweizer Datenschutzgesetz (DSG).",
+    "controller": {
+      "title": "Responsable",
+      "name": "Crazy Hair / Franziska Lauper]",
+      "address": "15 Farnera, 1737 Plasselb",
+      "email": "FranziskaLauper@gmail.com"
+    },
+    "data": {
+      "title": "Welche Daten",
+      "text": "Wenn Sie das Kontaktformular verwenden, speichern wir Ihren Namen, Ihre E-Mail-Adresse oder Telefonnummer, Ihre Nachricht, die Sprache der Seite sowie Datum und Uhrzeit der Anfrage."
+    },
+    "purpose": {
+      "title": "Wozu",
+      "text": "Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten. Wir versenden keine Werbung und verkaufen oder vermieten Ihre Daten nicht."
+    },
+    "recipients": {
+      "title": "Empfänger und Bekanntgabe ins Ausland",
+      "text": "Die Nachrichten werden in einer Datenbank auf dem Server gespeichert, auf dem diese Website betrieben wird. Bei jeder neuen Nachricht wird zudem eine Benachrichtigung über Gmail (Google) versendet; Google kann Daten auch in den USA bearbeiten."
+    },
+    "retention": {
+      "title": "Aufbewahrung",
+      "text": "Wir bewahren Ihre Nachricht so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist, und löschen sie danach."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "text": "Diese Website setzt nur ein einziges Cookie, das sich Ihre Sprachwahl merkt. Es gibt kein Tracking, keine Analyse- und keine Werbe-Cookies."
+    },
+    "rights": {
+      "title": "Ihre Rechte",
+      "text": "Sie können jederzeit Auskunft über Ihre Daten verlangen sowie deren Berichtigung oder Löschung beantragen. Schreiben Sie uns dazu an die oben genannte Adresse."
+    },
+    "updated": "Stand: Dezember 2026"
   }
 }

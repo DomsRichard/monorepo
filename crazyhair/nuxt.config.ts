@@ -11,6 +11,7 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'de', // salon en Suisse alémanique : allemand d'abord
     strategy: 'prefix_except_default', // allemand sur "/", français sur "/fr"
+    customRoutes: 'meta', // chemins traduits par page (definePageMeta → i18n.paths)
     locales: [
       { code: 'de', language: 'de-CH', name: 'Deutsch', file: 'de.json' },
       { code: 'fr', language: 'fr-CH', name: 'Français', file: 'fr.json' },
