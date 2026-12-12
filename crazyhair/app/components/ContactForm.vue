@@ -3,7 +3,7 @@ import { contactSchema, type ContactInput } from '~~/shared/schemas/contact'
 
 type Field = 'name' | 'contact' | 'message'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const form = reactive<ContactInput>({ name: '', contact: '', message: '', website: '' })
 // On garde les clés d'erreur (errors.*) : la traduction suit la langue choisie, même après coup
@@ -23,7 +23,8 @@ async function submit() {
   // 2. Envoi à l'API, qui enregistre dans PostgreSQL via Prisma
   status.value = 'sending'
   try {
-    await $fetch('/api/messages', { method: 'POST', body: parsed.data })
+    // La langue de la page est transmise pour que le salon sache dans quelle langue répondre
+    await $fetch('/api/messages', { method: 'POST', body: { ...parsed.data, locale: locale.value } })
     status.value = 'sent'
     Object.assign(form, { name: '', contact: '', message: '', website: '' })
   } catch {
