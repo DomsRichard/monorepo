@@ -16,7 +16,7 @@
   "hero": {
     "eyebrow": "✂️ Coiffeursalon",
     "titleStart": "CrazyHair –",
-    "titleAccent": "Frisuren mit Pfiff",
+    "titleAccent": "Können mit einem Lächeln",
     "titleEnd": "!",
     "lead": "Schnitt, Farbe, Styling und Pflege in Plasselb. Für einen Termin rufen Sie am besten direkt an."
   },
@@ -31,7 +31,7 @@
     "aria": "Coiffeursalon {label}: eine Coiffeuse mit langen, gewellten blonden Haaren, Schere und Föhn in der Hand, zwei kleine Shih Tzus (einer fast ganz schwarz, einer hellbeige) und ein Schild «{sign}»"
   },
   "services": {
-    "title": "Unsere Leistungen",
+    "title": "Meine Leistungen",
     "details": "Mehr erfahren",
     "seeWork": "Arbeiten ansehen",
     "includes": "Inbegriffen",
@@ -192,9 +192,9 @@
     }
   },
   "contact": {
-    "title": "Schreiben Sie uns",
+    "title": "Schreiben Sie mir",
     "heading": "Eine Frage oder Lust auf Veränderung?",
-    "intro": "Hinterlassen Sie uns eine Nachricht, wir melden uns so schnell wie möglich.",
+    "intro": "Hinterlassen Sie mir eine Nachricht, ich melde mich so schnell wie möglich.",
     "open": "Nachricht schreiben",
     "close": "Schliessen",
     "name": "Ihr Name",
@@ -222,11 +222,11 @@
     "admin": "Admin"
   },
   "privacy": {
-    "notice": "Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten.",
+    "notice": "Ihre Angaben verwende ich nur, um Ihre Anfrage zu beantworten.",
     "link": "Mehr dazu in der Datenschutzerklärung",
     "title": "Datenschutzerklärung",
     "back": "Zurück zur Startseite",
-    "intro": "Hier erfahren Sie, welche Personendaten wir über unsere Website bearbeiten und wozu – gemäss dem Schweizer Datenschutzgesetz (DSG).",
+    "intro": "Hier erfahren Sie, welche Personendaten ich über meine Website bearbeite und wozu – gemäss dem Schweizer Datenschutzgesetz (DSG).",
     "controller": {
       "title": "Responsable",
       "name": "Crazy Hair / Franziska Lauper",
@@ -235,11 +235,11 @@
     },
     "data": {
       "title": "Welche Daten",
-      "text": "Wenn Sie das Kontaktformular verwenden, speichern wir Ihren Namen, Ihre E-Mail-Adresse oder Telefonnummer, Ihre Nachricht, die Sprache der Seite sowie Datum und Uhrzeit der Anfrage."
+      "text": "Wenn Sie das Kontaktformular verwenden, speichere ich Ihren Namen, Ihre E-Mail-Adresse oder Telefonnummer, Ihre Nachricht, die Sprache der Seite sowie Datum und Uhrzeit der Anfrage."
     },
     "purpose": {
       "title": "Wozu",
-      "text": "Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten. Wir versenden keine Werbung und verkaufen oder vermieten Ihre Daten nicht."
+      "text": "Ich verwende diese Daten ausschliesslich, um Ihre Anfrage zu beantworten. Ich versende keine Werbung und verkaufe oder vermiete Ihre Daten nicht."
     },
     "recipients": {
       "title": "Empfänger und Bekanntgabe ins Ausland",
@@ -247,7 +247,7 @@
     },
     "retention": {
       "title": "Aufbewahrung",
-      "text": "Wir bewahren Ihre Nachricht so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist, und löschen sie danach."
+      "text": "Ich bewahre Ihre Nachricht so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist, und lösche sie danach."
     },
     "cookies": {
       "title": "Cookies",
@@ -255,7 +255,7 @@
     },
     "rights": {
       "title": "Ihre Rechte",
-      "text": "Sie können jederzeit Auskunft über Ihre Daten verlangen sowie deren Berichtigung oder Löschung beantragen. Schreiben Sie uns dazu an die oben genannte Adresse."
+      "text": "Sie können jederzeit Auskunft über Ihre Daten verlangen sowie deren Berichtigung oder Löschung beantragen. Schreiben Sie mir dazu an die oben genannte Adresse."
     },
     "updated": "Stand: Dezember 2026"
   }

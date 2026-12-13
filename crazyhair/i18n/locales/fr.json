@@ -16,7 +16,7 @@
   "hero": {
     "eyebrow": "✂️ Salon de coiffure",
     "titleStart": "CrazyHair,",
-    "titleAccent": "la coiffure qui a du peps",
+    "titleAccent": "le savoir‑faire avec le sourire",
     "titleEnd": " !",
     "lead": "Coupe, couleur, coiffage et soins à Plasselb. Pour un rendez-vous, le plus simple est d'appeler."
   },
@@ -31,7 +31,7 @@
     "aria": "Salon de coiffure {label} : une coiffeuse aux longs cheveux blonds ondulés, ciseaux et sèche-cheveux en main, deux petits Shih Tzu (un presque tout noir, un beige clair) et un panneau « {sign} »"
   },
   "services": {
-    "title": "Nos prestations",
+    "title": "Mes prestations",
     "details": "En savoir plus",
     "seeWork": "Voir les réalisations",
     "includes": "Compris",
@@ -192,9 +192,9 @@
     }
   },
   "contact": {
-    "title": "Nous écrire",
+    "title": "M'écrire",
     "heading": "Une question, une envie de changement ?",
-    "intro": "Laissez-nous un message, on vous recontacte dès que possible.",
+    "intro": "Laissez-moi un message, je vous recontacte dès que possible.",
     "open": "Écrire un message",
     "close": "Fermer",
     "name": "Votre nom",
@@ -222,11 +222,11 @@
     "admin": "Admin"
   },
   "privacy": {
-    "notice": "Nous utilisons vos informations uniquement pour répondre à votre demande.",
+    "notice": "J'utilise vos informations uniquement pour répondre à votre demande.",
     "link": "En savoir plus dans la déclaration de confidentialité",
     "title": "Déclaration de confidentialité",
     "back": "Retour à l'accueil",
-    "intro": "Vous trouverez ici quelles données personnelles nous traitons via notre site et dans quel but, conformément à la loi suisse sur la protection des données (LPD).",
+    "intro": "Vous trouverez ici quelles données personnelles je traite via mon site et dans quel but, conformément à la loi suisse sur la protection des données (LPD).",
     "controller": {
       "title": "Responsable",
       "name": "Crazy Hair / Franziska Lauper",
@@ -235,11 +235,11 @@
     },
     "data": {
       "title": "Quelles données",
-      "text": "Lorsque vous utilisez le formulaire de contact, nous enregistrons votre nom, votre adresse e-mail ou votre numéro de téléphone, votre message, la langue de la page ainsi que la date et l'heure de la demande."
+      "text": "Lorsque vous utilisez le formulaire de contact, j'enregistre votre nom, votre adresse e-mail ou votre numéro de téléphone, votre message, la langue de la page ainsi que la date et l'heure de la demande."
     },
     "purpose": {
       "title": "Dans quel but",
-      "text": "Nous utilisons ces données uniquement pour répondre à votre demande. Nous n'envoyons pas de publicité et ne vendons ni ne louons vos données."
+      "text": "J'utilise ces données uniquement pour répondre à votre demande. Je n'envoie pas de publicité et ne vends ni ne loue vos données."
     },
     "recipients": {
       "title": "Destinataires et communication à l'étranger",
@@ -247,7 +247,7 @@
     },
     "retention": {
       "title": "Conservation",
-      "text": "Nous conservons votre message aussi longtemps que nécessaire pour traiter votre demande, puis nous le supprimons."
+      "text": "Je conserve votre message aussi longtemps que nécessaire pour traiter votre demande, puis je le supprime."
     },
     "cookies": {
       "title": "Cookies",
@@ -255,7 +255,7 @@
     },
     "rights": {
       "title": "Vos droits",
-      "text": "Vous pouvez à tout moment demander à consulter vos données, à les faire rectifier ou supprimer. Écrivez-nous pour cela à l'adresse indiquée ci-dessus."
+      "text": "Vous pouvez à tout moment demander à consulter vos données, à les faire rectifier ou supprimer. Écrivez-moi pour cela à l'adresse indiquée ci-dessus."
     },
     "updated": "Mise à jour : décembre 2026"
   }
