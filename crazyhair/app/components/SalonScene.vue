@@ -17,12 +17,12 @@ const dogs = [
   {
     key: 'beige',
     transform: 'translate(270 228) scale(-.95 .95)', // retourné : queue vers l'extérieur (à gauche)
-    coat: '#ecd3a4', dark: '#c9965a', white: '#fdf6e8', delay: '0s',
+    coat: '#ecd3a4', dark: '#c9965a', white: '#fdf6e8', delay: '0s', bow: true,
   },
   {
     key: 'noir',
     transform: 'translate(323 228) scale(.95)', // presque tout noir : blanc seulement sur la face, le poitrail et les pattes
-    coat: '#262b36', dark: '#14171f', white: '#f8fafc', delay: '.6s',
+    coat: '#262b36', dark: '#14171f', white: '#f8fafc', delay: '.6s', bow: false, // sans nœud
   },
 ]
 </script>
@@ -65,14 +65,10 @@ const dogs = [
       <ellipse cx="205" cy="118" rx="46" ry="60" fill="#e0f2fe" opacity=".7" />
       <path d="M176 86l22-22M180 104l34-34" stroke="#fff" stroke-width="6" stroke-linecap="round" />
 
-      <!-- coiffeuse blonde : queue de cheval, t-shirt rose, tablier noir, ciseaux et sèche-cheveux -->
+      <!-- coiffeuse blonde : longs cheveux ondulés, t-shirt rose, tablier noir, ciseaux et sèche-cheveux -->
       <g class="hairdresser">
-        <!-- queue de cheval qui se balance (derrière la tête) -->
-        <g class="pony">
-          <path d="M217 101q28-8 33 17q4 19-6 35q-6 11 1 24q-15-4-16-21q-1-15-5-27q-3-11-7-18z" fill="#eec254" stroke="#c99a2e" stroke-width="1.2" />
-          <path d="M229 108q12 6 12 22q0 12-5 22M224 116q6 12 3 30" fill="none" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" />
-          <circle cx="219" cy="103" r="4.5" fill="#f472b6" />
-        </g>
+        <!-- cheveux blonds longs et ondulés, derrière la tête et les épaules (sans animation) -->
+        <path d="M205 95C192 95 185 103 184 114Q180 122 183 128Q186 134 182 141Q178 148 182 155Q184 161 180 166Q186 170 191 166Q195 169 199 164L211 164Q215 169 219 166Q224 170 230 166Q226 161 228 155Q232 148 228 141Q224 134 227 128Q230 122 226 114C225 103 218 95 205 95Z" fill="#eec254" stroke="#c08f2a" stroke-width="1.1" />
 
         <!-- jambes et chaussures -->
         <rect x="192" y="194" width="11" height="31" rx="4" fill="#1f2937" />
@@ -105,11 +101,9 @@ const dogs = [
 
         <!-- cou et tête -->
         <rect x="201" y="136" width="8" height="12" rx="3" fill="#f2c4a2" />
-        <ellipse cx="205" cy="117" rx="21" ry="20" fill="#eec254" stroke="#c99a2e" stroke-width="1.2" />
         <ellipse cx="205" cy="125" rx="15" ry="15.5" fill="#f9d3b4" />
-        <path d="M188 121q2-19 18-19q14 0 18 15q-7-6-14-4q-6-6-11 1q-6-2-11 7z" fill="#eec254" />
-        <path d="M195 108q7-4 13-1" fill="none" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" />
-        <path d="M189 118q-3 10 1 20q2-9 2-17zM221 118q3 10-1 20q-2-9-2-17z" fill="#eec254" />
+        <!-- frange en vague -->
+        <path d="M189 120Q190 104 205 102Q219 102 222 116Q214 108 205 110Q197 111 189 120Z" fill="#eec254" stroke="#c08f2a" stroke-width="1" />
         <path d="M195.6 120.4q3-1.8 6 0M208.4 120.4q3-1.8 6 0" fill="none" stroke="#a16207" stroke-width="1.1" stroke-linecap="round" />
         <ellipse class="eye" cx="199" cy="126" rx="2.7" ry="3.4" fill="#1f2937" />
         <ellipse class="eye" cx="211" cy="126" rx="2.7" ry="3.4" fill="#1f2937" />
@@ -128,13 +122,10 @@ const dogs = [
           <circle r="1.6" fill="#475569" />
         </g>
         <circle cx="245" cy="131" r="4.6" fill="#f9d3b4" />
-      </g>
-
-      <!-- mèches blondes qui tombent sous les ciseaux -->
-      <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke="#e0b252">
-        <path class="fall" d="M276 118q3 3 0 6" />
-        <path class="fall d2" d="M270 124q3 3 0 6" />
-        <path class="fall d3" d="M281 126q3 3 0 6" />
+        <!-- longues mèches ondulées devant les épaules : dessinées en dernier pour passer devant les manches -->
+        <path d="M190 116Q186 126 189 134Q192 142 187 150Q183 158 188 166Q193 160 193 152Q195 142 193 132Q192 122 194 114Z" fill="#eec254" stroke="#c08f2a" stroke-width="1" />
+        <path d="M220 116Q224 126 221 134Q218 142 223 150Q227 158 222 166Q217 160 217 152Q215 142 217 132Q218 122 216 114Z" fill="#eec254" stroke="#c08f2a" stroke-width="1" />
+        <path d="M197 105Q205 101 213 104M185 122Q183 132 185 142M225 122Q227 132 225 142" fill="none" stroke="#fbe7a1" stroke-width="1.3" stroke-linecap="round" />
       </g>
 
       <!-- desserte : flacons et pot de brosses -->
@@ -189,10 +180,10 @@ const dogs = [
           <circle cx="-.7" cy="-30" r=".5" fill="#fff" opacity=".7" stroke="none" />
           <path d="M-1.3-25.9q1.3 3.6 2.6 0z" fill="#f472b6" stroke="none" />
           <path d="M-2.8-26.6q1.4 1.5 2.8 0q1.4 1.5 2.8 0" fill="none" stroke="#1f2937" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round" />
-          <!-- toupet et nœud rose -->
+          <!-- toupet, et nœud rose pour le beige -->
           <ellipse cx="0" cy="-44.6" rx="3.4" ry="2.6" :fill="d.dark" />
           <!-- liseré blanc : le nœud reste visible devant la bande rose de la desserte -->
-          <g style="fill: var(--accent)" stroke="#fff" stroke-opacity="1" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke">
+          <g v-if="d.bow" style="fill: var(--accent)" stroke="#fff" stroke-opacity="1" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke">
             <path d="M-5.6-48.4l4.4 2.8-4.4 2.8zM5.6-48.4l-4.4 2.8 4.4 2.8z" />
             <circle cx="0" cy="-45.6" r="1.8" />
           </g>

@@ -117,23 +117,13 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .scene .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .scene .snip-a { animation: snip-a .5s ease-in-out infinite alternate; }
 .scene .snip-b { animation: snip-b .5s ease-in-out infinite alternate; }
-.scene .pony { transform-origin: 219px 103px; animation: pony 1.8s ease-in-out infinite alternate; }
 .scene .hang { animation: swing 3s ease-in-out infinite alternate; }
-.scene .fall { transform-box: fill-box; transform-origin: center; animation: fall 2.4s ease-in infinite; opacity: 0; }
-.scene .fall.d2 { animation-delay: .8s; }
-.scene .fall.d3 { animation-delay: 1.6s; }
 .scene .neon { animation: neon 6s infinite; }
 .scene .air { animation: air .6s linear infinite; }
 @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes snip-a { from { transform: rotate(0); } to { transform: rotate(12deg); } }
 @keyframes snip-b { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
-@keyframes pony { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
-@keyframes fall {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-8px, 70px) rotate(50deg); }
-}
 @keyframes neon { 0%, 88%, 92%, 100% { opacity: 1; } 90% { opacity: .45; } }
 @keyframes air { to { stroke-dashoffset: -8; } }
 /* Les petits chiens : la queue remue, la tête penche de temps en temps */

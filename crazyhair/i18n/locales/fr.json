@@ -28,7 +28,7 @@
   },
   "scene": {
     "sign": "Bonjour !",
-    "aria": "Salon de coiffure {label} : une coiffeuse blonde à queue de cheval, ciseaux et sèche-cheveux en main, deux petits Shih Tzu (un presque tout noir, un beige clair) et un panneau « {sign} »"
+    "aria": "Salon de coiffure {label} : une coiffeuse aux longs cheveux blonds ondulés, ciseaux et sèche-cheveux en main, deux petits Shih Tzu (un presque tout noir, un beige clair) et un panneau « {sign} »"
   },
   "services": {
     "title": "Nos prestations",
