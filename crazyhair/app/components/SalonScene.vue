@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Illustration animée du salon : enseigne néon, mascotte aux cheveux fous, ciseaux, panneau suspendu
+// Illustration animée du salon : enseigne néon, coiffeuse blonde (ciseaux + sèche-cheveux), deux Shih Tzu, panneau suspendu
 const props = withDefaults(defineProps<{ label?: string; sign?: string }>(), {
   label: 'Salon',
   sign: 'Bientôt !',
@@ -65,50 +65,86 @@ const dogs = [
       <ellipse cx="205" cy="118" rx="46" ry="60" fill="#e0f2fe" opacity=".7" />
       <path d="M176 86l22-22M180 104l34-34" stroke="#fff" stroke-width="6" stroke-linecap="round" />
 
-      <!-- fauteuil -->
-      <rect x="172" y="146" width="66" height="60" rx="14" fill="#374151" />
-      <rect x="160" y="198" width="90" height="14" rx="6" fill="#1f2937" />
-      <rect x="200" y="212" width="10" height="14" fill="#6b7280" />
-      <ellipse cx="205" cy="228" rx="32" ry="5" fill="#4b5563" />
+      <!-- coiffeuse blonde : queue de cheval, t-shirt rose, tablier noir, ciseaux et sèche-cheveux -->
+      <g class="hairdresser">
+        <!-- queue de cheval qui se balance (derrière la tête) -->
+        <g class="pony">
+          <path d="M217 101q28-8 33 17q4 19-6 35q-6 11 1 24q-15-4-16-21q-1-15-5-27q-3-11-7-18z" fill="#eec254" stroke="#c99a2e" stroke-width="1.2" />
+          <path d="M229 108q12 6 12 22q0 12-5 22M224 116q6 12 3 30" fill="none" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" />
+          <circle cx="219" cy="103" r="4.5" fill="#f472b6" />
+        </g>
 
-      <!-- mascotte : cheveux fous -->
-      <g class="hair">
-        <circle cx="181" cy="148" r="12" fill="#a855f7" /><circle cx="229" cy="148" r="12" fill="#22d3ee" />
-        <circle cx="191" cy="134" r="13" style="fill: var(--hazard)" /><circle cx="219" cy="134" r="13" fill="#22c55e" />
-        <circle cx="205" cy="128" r="14" fill="#f97316" />
-        <path d="M205 116c-4-12 4-18 10-14M188 124c-10-6-10-16-2-18M224 124c10-6 12-16 4-19" fill="none" stroke-width="4" stroke-linecap="round" style="stroke: var(--accent)" />
+        <!-- jambes et chaussures -->
+        <rect x="192" y="194" width="11" height="31" rx="4" fill="#1f2937" />
+        <rect x="207" y="194" width="11" height="31" rx="4" fill="#1f2937" />
+        <ellipse cx="196" cy="226" rx="8" ry="3.5" fill="#f4d9c6" stroke="#b08968" stroke-width="1" />
+        <ellipse cx="214" cy="226" rx="8" ry="3.5" fill="#f4d9c6" stroke="#b08968" stroke-width="1" />
+
+        <!-- bras gauche levé avec le sèche-cheveux rose -->
+        <path d="M188 154q-16 6-20-2q-3-8-5-14" fill="none" stroke="#f9d3b4" stroke-width="7" stroke-linecap="round" />
+        <path d="M190 151q-8 2-10 9" fill="none" stroke="#f9a8d4" stroke-width="9" stroke-linecap="round" />
+        <g>
+          <rect x="157" y="132" width="7" height="14" rx="3" fill="#ec4899" />
+          <rect x="136" y="122" width="28" height="13" rx="6.5" fill="#f472b6" stroke="#be185d" stroke-width="1.2" />
+          <rect x="128" y="124" width="10" height="9" rx="2" fill="#be185d" />
+          <circle cx="158" cy="128.5" r="3" fill="#fbcfe8" />
+        </g>
+        <circle cx="162" cy="139" r="4.6" fill="#f9d3b4" />
+        <path class="air" d="M125 125h-12M125 128.5h-16M125 132h-12" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+
+        <!-- corps : t-shirt rose et tablier noir avec les outils -->
+        <path d="M184 151q21-9 42 0l-3 45h-36z" fill="#f9a8d4" />
+        <path d="M192 152l3 9M218 152l-3 9" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M191 161h28l4 39q-18 5-36 0z" fill="#1f2937" />
+        <rect x="193" y="179" width="24" height="12" rx="3" fill="#374151" />
+        <rect x="195" y="170" width="2.6" height="11" rx="1" fill="#facc15" />
+        <rect x="199.5" y="172" width="2.6" height="9" rx="1" fill="#f472b6" />
+        <path d="M205 169v12M207.5 169v12" stroke="#d1d5db" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M211 172h5v8h-5z" fill="#e5e7eb" /><path d="M211.8 172v-2M213.4 172v-2M215 172v-2" stroke="#e5e7eb" stroke-width="1" />
+        <path d="M200 146q5 4 10 0" fill="none" stroke="#e0b252" stroke-width="1.2" /><circle cx="205" cy="148.6" r="1.4" fill="#e0b252" />
+
+        <!-- cou et tête -->
+        <rect x="201" y="136" width="8" height="12" rx="3" fill="#f2c4a2" />
+        <ellipse cx="205" cy="117" rx="21" ry="20" fill="#eec254" stroke="#c99a2e" stroke-width="1.2" />
+        <ellipse cx="205" cy="125" rx="15" ry="15.5" fill="#f9d3b4" />
+        <path d="M188 121q2-19 18-19q14 0 18 15q-7-6-14-4q-6-6-11 1q-6-2-11 7z" fill="#eec254" />
+        <path d="M195 108q7-4 13-1" fill="none" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" />
+        <path d="M189 118q-3 10 1 20q2-9 2-17zM221 118q3 10-1 20q-2-9-2-17z" fill="#eec254" />
+        <path d="M195.6 120.4q3-1.8 6 0M208.4 120.4q3-1.8 6 0" fill="none" stroke="#a16207" stroke-width="1.1" stroke-linecap="round" />
+        <ellipse class="eye" cx="199" cy="126" rx="2.7" ry="3.4" fill="#1f2937" />
+        <ellipse class="eye" cx="211" cy="126" rx="2.7" ry="3.4" fill="#1f2937" />
+        <circle cx="199.9" cy="124.8" r=".9" fill="#fff" /><circle cx="211.9" cy="124.8" r=".9" fill="#fff" />
+        <path d="M196 123.4l-1.4-1.2M214 123.4l1.4-1.2" stroke="#1f2937" stroke-width="1" stroke-linecap="round" />
+        <ellipse cx="194.5" cy="132" rx="3" ry="2" fill="#fb7185" opacity=".55" />
+        <ellipse cx="215.5" cy="132" rx="3" ry="2" fill="#fb7185" opacity=".55" />
+        <path d="M201 133q4 4 8 0" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- bras droit levé avec les ciseaux qui coupent -->
+        <path d="M225 154q16 5 18-4q1-8 2-14" fill="none" stroke="#f9d3b4" stroke-width="7" stroke-linecap="round" />
+        <path d="M223 151q8 2 10 9" fill="none" stroke="#f9a8d4" stroke-width="9" stroke-linecap="round" />
+        <g transform="translate(257 122) rotate(-30)" stroke="#475569" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <g class="snip-a" style="transform-origin: 0 0"><circle cx="-15" cy="-6" r="4" /><path d="M-11-4.4 18 3" /></g>
+          <g class="snip-b" style="transform-origin: 0 0"><circle cx="-15" cy="6" r="4" /><path d="M-11 4.4 18-3" /></g>
+          <circle r="1.6" fill="#475569" />
+        </g>
+        <circle cx="245" cy="131" r="4.6" fill="#f9d3b4" />
       </g>
-      <circle cx="205" cy="170" r="30" style="fill: var(--accent)" />
-      <circle class="eye" cx="196" cy="166" r="4.5" fill="#1f2937" /><circle class="eye" cx="214" cy="166" r="4.5" fill="#1f2937" />
-      <circle cx="189" cy="177" r="4" fill="#fb7185" opacity=".6" /><circle cx="221" cy="177" r="4" fill="#fb7185" opacity=".6" />
-      <path d="M198 178q7 7 14 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" />
 
-      <!-- cape de coiffeur -->
-      <path d="M184 190h42l22 26h-86z" fill="#fff" stroke="#e5e7eb" stroke-width="2" />
-      <path d="M176 206h58" stroke-width="3" stroke-dasharray="6 5" style="stroke: var(--accent)" />
-
-      <!-- mèches qui tombent -->
-      <g fill="none" stroke-width="3" stroke-linecap="round">
-        <path class="fall" d="M246 140q4 4 0 8" stroke="#a855f7" />
-        <path class="fall d2" d="M240 146q4 4 0 8" stroke="#22d3ee" />
-        <path class="fall d3" d="M252 150q4 4 0 8" stroke="#f97316" />
+      <!-- mèches blondes qui tombent sous les ciseaux -->
+      <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke="#e0b252">
+        <path class="fall" d="M276 118q3 3 0 6" />
+        <path class="fall d2" d="M270 124q3 3 0 6" />
+        <path class="fall d3" d="M281 126q3 3 0 6" />
       </g>
 
-      <!-- ciseaux -->
-      <g stroke="#374151" stroke-width="4" stroke-linecap="round" fill="none">
-        <g class="snip-a" style="transform-origin: 266px 122px"><circle cx="292" cy="106" r="7" /><path d="M286 110 246 136" /></g>
-        <g class="snip-b" style="transform-origin: 266px 122px"><circle cx="292" cy="138" r="7" /><path d="M286 134 246 108" /></g>
-        <circle cx="266" cy="122" r="2.5" fill="#374151" />
-      </g>
-
-      <!-- desserte avec sèche-cheveux -->
+      <!-- desserte : flacons et pot de brosses -->
       <rect x="300" y="178" width="84" height="50" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="2" />
       <rect x="300" y="178" width="84" height="8" rx="4" style="fill: var(--accent)" />
       <path d="M312 200h60M312 216h60" stroke="#d1d5db" stroke-width="2" />
-      <circle cx="336" cy="164" r="12" fill="#374151" /><circle cx="336" cy="164" r="4" fill="#9ca3af" />
-      <rect x="346" y="158" width="26" height="12" rx="3" fill="#374151" />
-      <rect x="330" y="172" width="8" height="8" rx="2" fill="#374151" />
-      <path class="air" d="M378 160h12M378 164h16M378 168h12" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+      <rect x="312" y="160" width="12" height="18" rx="3" fill="#7dd3fc" /><rect x="315" y="154" width="6" height="6" rx="1" fill="#374151" /><path d="M321 155h5" stroke="#374151" stroke-width="2" stroke-linecap="round" />
+      <rect x="330" y="163" width="11" height="15" rx="3" fill="#f9a8d4" /><rect x="333" y="158" width="5" height="5" rx="1" fill="#374151" />
+      <path d="M352 168v-12M356 168v-9M360 168v-13" stroke="#374151" stroke-width="2" stroke-linecap="round" />
+      <rect x="349" y="166" width="15" height="12" rx="2" style="fill: var(--accent)" />
 
       <!-- deux Shih Tzu assis de face : long pelage, oreilles tombantes, nœud rose sur la tête -->
       <g v-for="d in dogs" :key="d.key" :transform="d.transform" stroke="#000" stroke-opacity=".14" stroke-width="1">

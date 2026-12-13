@@ -117,7 +117,7 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .scene .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .scene .snip-a { animation: snip-a .5s ease-in-out infinite alternate; }
 .scene .snip-b { animation: snip-b .5s ease-in-out infinite alternate; }
-.scene .hair { transform-origin: 205px 160px; animation: hair 1.6s ease-in-out infinite alternate; }
+.scene .pony { transform-origin: 219px 103px; animation: pony 1.8s ease-in-out infinite alternate; }
 .scene .hang { animation: swing 3s ease-in-out infinite alternate; }
 .scene .fall { transform-box: fill-box; transform-origin: center; animation: fall 2.4s ease-in infinite; opacity: 0; }
 .scene .fall.d2 { animation-delay: .8s; }
@@ -128,7 +128,7 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes snip-a { from { transform: rotate(0); } to { transform: rotate(12deg); } }
 @keyframes snip-b { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
-@keyframes hair { from { transform: rotate(-3deg) scale(1); } to { transform: rotate(3deg) scale(1.04); } }
+@keyframes pony { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
 @keyframes fall {
   0% { opacity: 0; transform: translate(0, 0) rotate(0); }
   15% { opacity: 1; }
