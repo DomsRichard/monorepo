@@ -18,6 +18,7 @@ async function logout() {
   <nav class="admin-nav">
     <NuxtLink :to="localePath('/admin')" exact-active-class="active">{{ t('admin.nav.messages') }}</NuxtLink>
     <NuxtLink :to="localePath('/admin/hours')" exact-active-class="active">{{ t('admin.nav.hours') }}</NuxtLink>
+    <NuxtLink :to="localePath('/admin/photos')" exact-active-class="active">{{ t('admin.nav.photos') }}</NuxtLink>
     <span class="spacer" />
     <span class="admin-user">{{ user?.username }}</span>
     <button class="btn btn-outline small" type="button" @click="logout">{{ t('admin.logout') }}</button>

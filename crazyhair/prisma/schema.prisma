@@ -57,6 +57,36 @@ model OpeningException {
   @@schema("crazyhair")
 }
 
+// Photo d'une prestation (coupe, couleur, coiffage, soins), gérée depuis l'admin.
+// L'image est réduite dans le navigateur avant l'envoi, puis stockée ici (incluse dans les sauvegardes).
+model ServicePhoto {
+  id        Int      @id @default(autoincrement())
+  service   String   @db.VarChar(20) // cut | color | styling | care
+  kind      String   @default("work") @db.VarChar(10) // work = réalisation de Franziska, ambiance = photo d'illustration
+  caption   String   @default("") @db.VarChar(120)
+  position  Int      @default(0)
+  isCover   Boolean  @default(false) @map("is_cover")
+  mime      String   @db.VarChar(20) // image/webp ou image/jpeg
+  width     Int
+  height    Int
+  data      Bytes // grande image (max 1600 px)
+  thumb     Bytes // miniature (max 640 px)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([service, position])
+  @@map("service_photo")
+  @@schema("crazyhair")
+}
+
+// Marqueurs « déjà fait » (ex. import unique des photos de départ, pour qu'elles ne reviennent pas après suppression)
+model AppFlag {
+  key       String   @id @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("app_flag")
+  @@schema("crazyhair")
+}
+
 // Compte de l'espace admin (/admin). Créé avec : node scripts/admin-user.mjs <identifiant>
 model AdminUser {
   id           Int       @id @default(autoincrement())

@@ -32,21 +32,58 @@
   },
   "services": {
     "title": "Nos prestations",
+    "details": "En savoir plus",
+    "seeWork": "Voir les réalisations",
+    "includes": "Compris",
+    "work": "Réalisation de Franziska",
+    "ambiance": "Photo d'illustration",
+    "prev": "Photo précédente",
+    "next": "Photo suivante",
+    "close": "Fermer",
+    "cta": "Envie de prendre rendez-vous ? Le plus simple, c’est d’appeler.",
     "cut": {
       "title": "Coupe",
-      "text": "Une coupe qui vous ressemble, adaptée à votre style et à votre visage."
+      "text": "Coupe femme, homme et enfant, pensée pour votre visage et votre quotidien.",
+      "long": "Chaque coupe commence par un échange : vos envies, votre quotidien, la nature de vos cheveux. Franziska vous conseille la forme qui met votre visage en valeur, qui reste belle au fil des semaines et qui se coiffe facilement à la maison.",
+      "includes": [
+        "Conseil personnalisé",
+        "Shampoing et soin adapté",
+        "Coupe femme, homme ou enfant",
+        "Coiffage et conseils d'entretien"
+      ]
     },
     "color": {
       "title": "Couleur",
-      "text": "Changement de look ou simple éclat : on trouve ensemble la bonne nuance."
+      "text": "Coloration, mèches et balayage, pour une couleur lumineuse et sur mesure.",
+      "long": "Coloration, mèches, balayage ou simple reflet : la couleur se choisit ensemble, selon votre teint et l'effet souhaité, pour un résultat lumineux et durable.",
+      "includes": [
+        "Diagnostic du cheveu et choix de la nuance",
+        "Coloration, mèches ou balayage",
+        "Soin protecteur de la couleur",
+        "Conseils pour garder l'éclat à la maison"
+      ]
     },
     "styling": {
       "title": "Coiffage",
-      "text": "Brushing, mise en forme, coiffure pour une occasion : prêt à briller."
+      "text": "Brushing, chignons et coiffures de mariage, pour chaque occasion.",
+      "long": "Pour tous les jours ou pour le grand jour : brushing, ondulations, chignons et coiffures de mariage. Pour une mariée, un essai quelques semaines avant permet de trouver ensemble la coiffure idéale.",
+      "includes": [
+        "Brushing et mise en forme",
+        "Chignons et coiffures relevées",
+        "Coiffures de mariage et d'événement",
+        "Essai coiffure sur rendez-vous"
+      ]
     },
     "care": {
       "title": "Soins",
-      "text": "Des cheveux en pleine forme, nourris et chouchoutés."
+      "text": "Diagnostic et soins profonds pour des cheveux forts et brillants.",
+      "long": "De beaux cheveux sont avant tout des cheveux en bonne santé. Franziska analyse l'état de vos cheveux et de votre cuir chevelu, puis choisit le soin qui leur redonne force, douceur et brillance.",
+      "includes": [
+        "Analyse du cheveu et du cuir chevelu",
+        "Soin profond adapté",
+        "Massage du cuir chevelu",
+        "Conseils produits pour la maison"
+      ]
     }
   },
   "info": {
@@ -75,7 +112,8 @@
   "admin": {
     "nav": {
       "messages": "Messages",
-      "hours": "Horaires"
+      "hours": "Horaires",
+      "photos": "Prestations"
     },
     "hours": {
       "title": "Horaires",
@@ -131,7 +169,27 @@
       "handledOn": "Traité le {date}"
     },
     "loadError": "Impossible de charger les messages.",
-    "actionError": "Ça n'a pas fonctionné. Réessayez."
+    "actionError": "Ça n'a pas fonctionné. Réessayez.",
+    "photos": {
+      "title": "Prestations",
+      "help": "Ajoutez les photos de chaque prestation. Elles sont réduites automatiquement avant l'envoi et apparaissent tout de suite sur le site.",
+      "add": "Ajouter des photos",
+      "kind": "Type",
+      "kindWork": "Réalisation",
+      "kindAmbiance": "Photo d'illustration",
+      "caption": "Légende (facultatif)",
+      "captionPlaceholder": "ex. Balayage caramel",
+      "uploading": "Envoi de {done} / {total}…",
+      "uploaded": "{count} photo(s) ajoutée(s) ✓",
+      "uploadError": "Une photo n'a pas pu être envoyée (format non pris en charge ou trop grande).",
+      "empty": "Aucune photo pour cette prestation.",
+      "cover": "Couverture",
+      "makeCover": "Mettre en couverture",
+      "up": "Monter",
+      "down": "Descendre",
+      "confirmDelete": "Supprimer cette photo ?",
+      "consent": "Photos de clientes : uniquement avec leur accord, ou sans visage reconnaissable (de dos, de profil)."
+    }
   },
   "contact": {
     "title": "Nous écrire",

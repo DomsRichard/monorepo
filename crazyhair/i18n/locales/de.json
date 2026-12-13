@@ -32,21 +32,58 @@
   },
   "services": {
     "title": "Unsere Leistungen",
+    "details": "Mehr erfahren",
+    "seeWork": "Arbeiten ansehen",
+    "includes": "Inbegriffen",
+    "work": "Arbeit von Franziska",
+    "ambiance": "Symbolbild",
+    "prev": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "close": "Schliessen",
+    "cta": "Lust auf einen Termin? Am einfachsten per Telefon.",
     "cut": {
       "title": "Schnitt",
-      "text": "Ein Haarschnitt, der zu Ihnen passt – abgestimmt auf Ihren Stil und Ihr Gesicht."
+      "text": "Damen-, Herren- und Kinderschnitt, abgestimmt auf Ihr Gesicht und Ihren Alltag.",
+      "long": "Jeder Schnitt beginnt mit einem Gespräch: Ihre Wünsche, Ihr Alltag, Ihre Haarstruktur. Franziska berät Sie zur Form, die Ihr Gesicht zur Geltung bringt, auch nach Wochen noch schön aussieht und sich zu Hause leicht frisieren lässt.",
+      "includes": [
+        "Persönliche Beratung",
+        "Haarwäsche mit passender Pflege",
+        "Damen-, Herren- oder Kinderschnitt",
+        "Styling und Pflegetipps"
+      ]
     },
     "color": {
       "title": "Farbe",
-      "text": "Neuer Look oder einfach mehr Glanz: Gemeinsam finden wir den passenden Farbton."
+      "text": "Coloration, Strähnen und Balayage – für eine strahlende Farbe nach Mass.",
+      "long": "Coloration, Strähnen, Balayage oder ein feiner Reflex: Den Farbton wählen wir gemeinsam, passend zu Ihrem Hautton und dem gewünschten Effekt – für ein strahlendes, langanhaltendes Ergebnis.",
+      "includes": [
+        "Haaranalyse und Wahl des Farbtons",
+        "Coloration, Strähnen oder Balayage",
+        "Farbschutz-Pflege",
+        "Tipps, damit die Farbe lange strahlt"
+      ]
     },
     "styling": {
       "title": "Styling",
-      "text": "Föhnen, Formen, Frisur für einen besonderen Anlass: bereit zum Strahlen."
+      "text": "Föhnfrisuren, Hochsteckfrisuren und Brautfrisuren – für jeden Anlass.",
+      "long": "Für jeden Tag oder für den grossen Tag: Föhnfrisur, Wellen, Hochsteckfrisuren und Brautfrisuren. Für Bräute empfiehlt sich ein Probetermin einige Wochen vor der Hochzeit, um gemeinsam die ideale Frisur zu finden.",
+      "includes": [
+        "Föhnen und Styling",
+        "Hochsteckfrisuren",
+        "Braut- und Festfrisuren",
+        "Probefrisur nach Vereinbarung"
+      ]
     },
     "care": {
       "title": "Pflege",
-      "text": "Gesundes Haar – genährt und verwöhnt."
+      "text": "Haaranalyse und Intensivpflege für kräftiges, glänzendes Haar.",
+      "long": "Schönes Haar ist vor allem gesundes Haar. Franziska analysiert den Zustand von Haar und Kopfhaut und wählt die Pflege, die Kraft, Geschmeidigkeit und Glanz zurückbringt.",
+      "includes": [
+        "Analyse von Haar und Kopfhaut",
+        "Intensive, passende Pflege",
+        "Kopfmassage",
+        "Produktempfehlungen für zu Hause"
+      ]
     }
   },
   "info": {
@@ -75,7 +112,8 @@
   "admin": {
     "nav": {
       "messages": "Nachrichten",
-      "hours": "Öffnungszeiten"
+      "hours": "Öffnungszeiten",
+      "photos": "Leistungen"
     },
     "hours": {
       "title": "Öffnungszeiten",
@@ -131,7 +169,27 @@
       "handledOn": "Erledigt am {date}"
     },
     "loadError": "Die Nachrichten konnten nicht geladen werden.",
-    "actionError": "Das hat nicht geklappt. Bitte erneut versuchen."
+    "actionError": "Das hat nicht geklappt. Bitte erneut versuchen.",
+    "photos": {
+      "title": "Leistungen",
+      "help": "Fügen Sie Fotos zu jeder Leistung hinzu. Sie werden vor dem Hochladen automatisch verkleinert und sind sofort auf der Website sichtbar.",
+      "add": "Fotos hinzufügen",
+      "kind": "Art",
+      "kindWork": "Eigene Arbeit",
+      "kindAmbiance": "Symbolbild",
+      "caption": "Bildtext (optional)",
+      "captionPlaceholder": "z. B. Balayage Karamell",
+      "uploading": "Hochladen {done} / {total}…",
+      "uploaded": "{count} Foto(s) hinzugefügt ✓",
+      "uploadError": "Ein Foto konnte nicht hochgeladen werden (Format nicht unterstützt oder zu gross).",
+      "empty": "Noch keine Fotos für diese Leistung.",
+      "cover": "Titelbild",
+      "makeCover": "Als Titelbild",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "confirmDelete": "Dieses Foto löschen?",
+      "consent": "Fotos von Kundinnen nur mit deren Einverständnis oder ohne erkennbares Gesicht (von hinten, im Profil)."
+    }
   },
   "contact": {
     "title": "Schreiben Sie uns",

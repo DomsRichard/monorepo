@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SALON, directionsUrl } from '~/utils/salon'
+import type { ServiceKey } from '~~/shared/services'
 
 const { t } = useI18n()
 
@@ -16,6 +17,17 @@ const services = [
   { key: 'styling', icon: 'dryer' },
   { key: 'care', icon: 'heart' },
 ] as const
+
+// Photos des prestations (gérées dans l'admin) ; si la base ne répond pas, les cartes s'affichent sans photo
+const { data: photos } = await useFetch('/api/services', { key: 'services', default: () => ({}) as Record<string, ServicePhoto[]> })
+type ServicePhoto = { id: number; kind: string; caption: string; isCover: boolean; width: number; height: number }
+const photosOf = (key: ServiceKey) => photos.value?.[key] ?? []
+const coverOf = (key: ServiceKey) => photosOf(key).find((p) => p.isCover) ?? photosOf(key)[0] ?? null
+const workCountOf = (key: ServiceKey) => photosOf(key).filter((p) => p.kind === 'work').length
+
+// Prestation ouverte dans la fenêtre
+const openService = ref<ServiceKey | null>(null)
+const openIcon = computed(() => services.find((s) => s.key === openService.value)?.icon ?? 'scissors')
 </script>
 
 <template>
@@ -41,11 +53,16 @@ const services = [
     </section>
 
     <h2 class="section-title">{{ t('services.title') }}</h2>
-    <section class="cards" :aria-label="t('services.title')">
-      <FeatureCard v-for="s in services" :key="s.key" :icon="s.icon" :heading="t(`services.${s.key}.title`)">
-        {{ t(`services.${s.key}.text`) }}
-      </FeatureCard>
+    <section class="service-grid" :aria-label="t('services.title')">
+      <ServiceCard
+        v-for="s in services" :key="s.key" :service="s.key" :icon="s.icon"
+        :cover="coverOf(s.key)" :work-count="workCountOf(s.key)" @open="openService = s.key"
+      />
     </section>
+    <ServiceModal
+      :service="openService" :icon="openIcon" :photos="openService ? photosOf(openService) : []"
+      @close="openService = null"
+    />
 
     <h2 class="section-title">{{ t('info.title') }}</h2>
     <section class="cards" :aria-label="t('info.title')">
