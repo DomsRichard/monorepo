@@ -3,11 +3,11 @@
 export const SALON = {
   name: 'Crazy Hair',
   phone: {
-    display: '+41 79 445 89 61', // affiché aux visiteurs
-    tel: '+41794458961', // format du lien tel: (sans espaces)
+    display: '079 445 89 61', // affiché aux visiteurs (format suisse habituel)
+    tel: '+41794458961', // lien tel: international : marche aussi depuis un téléphone étranger
   },
   address: {
-    street: '15 Farnera',
+    street: 'Farnera 15',
     city: '1737 Plasselb',
   },
 }

@@ -199,12 +199,11 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 
 /* ---------- Appeler / carte ---------- */
 .hero-actions { margin: -0.5rem 0 1.75rem; }
-.btn-call { text-decoration: none; padding: .85rem 1.5rem; font-size: 1.05rem; }
-.btn-call > span { display: grid; line-height: 1.15; text-align: left; }
-.btn-call-label { font-size: .78rem; font-weight: 600; opacity: .9; text-transform: uppercase; letter-spacing: .04em; }
-.btn-call-number { font-size: 1.15rem; letter-spacing: .02em; }
+/* Bouton « Appeler » : taille d'un bouton normal, sur une ligne */
+.btn-call { text-decoration: none; }
+.btn-call-label { font-weight: 600; opacity: .9; }
+.btn-call-number { font-weight: 800; letter-spacing: .02em; }
 .btn-call.small { padding: .6rem 1.1rem; font-size: .95rem; }
-.btn-call.small .btn-call-number { font-size: 1rem; }
 .card-lines { display: block; margin-bottom: .6rem; }
 .card-link {
   display: inline-flex; align-items: center; gap: .4rem;
@@ -345,8 +344,6 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
   .contact, .form-row { grid-template-columns: 1fr; }
   .contact:not(.open) .contact-intro { grid-template-columns: 1fr; }
   .contact:not(.open) .contact-toggle { grid-column: 1; grid-row: auto; margin-top: 1rem; }
-  .btn-call { width: 100%; justify-content: center; }
-  .card .btn-call { width: auto; }
   .map-frame { height: 260px; }
   .week-edit li { grid-template-columns: 1fr; }
 }

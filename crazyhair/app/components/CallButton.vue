@@ -9,9 +9,7 @@ const { t } = useI18n()
 <template>
   <a class="btn btn-call" :class="variant" :href="`tel:${SALON.phone.tel}`">
     <AppIcon name="phone" />
-    <span>
-      <span class="btn-call-label">{{ t('call.label') }}</span>
-      <span class="btn-call-number">{{ SALON.phone.display }}</span>
-    </span>
+    <span class="btn-call-label">{{ t('call.label') }}</span>
+    <span class="btn-call-number">{{ SALON.phone.display }}</span>
   </a>
 </template>

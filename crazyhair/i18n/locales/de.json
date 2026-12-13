@@ -62,7 +62,7 @@
     "mapNotice": "Die Karte wird von Google Maps geladen. Beim Anzeigen werden Daten an Google übermittelt."
   },
   "call": {
-    "label": "Jetzt anrufen"
+    "label": "Anrufen"
   },
   "hours": {
     "openUntil": "Jetzt geöffnet · bis {time} Uhr",
@@ -172,7 +172,7 @@
     "controller": {
       "title": "Responsable",
       "name": "Crazy Hair / Franziska Lauper",
-      "address": "15 Farnera, 1737 Plasselb",
+      "address": "Farnera 15, 1737 Plasselb",
       "email": "lauperfranziska{'@'}gmail.com"
     },
     "data": {
