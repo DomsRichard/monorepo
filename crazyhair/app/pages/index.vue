@@ -7,6 +7,9 @@ const { t } = useI18n()
 useSeoMeta({
   title: () => t('meta.title'),
   description: () => t('meta.description'),
+  // Aperçu quand on partage le lien (WhatsApp, SMS, Facebook…) ; l'image est définie dans app.vue
+  ogTitle: () => t('meta.title'),
+  ogDescription: () => t('meta.description'),
 })
 
 const tips = computed(() => ['t1', 't2', 't3', 't4'].map((key) => t(`tips.${key}`)))

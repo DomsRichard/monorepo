@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "CrazyHair · Coiffeursalon",
-    "description": "CrazyHair, Ihr Coiffeursalon in Plasselb: Schnitt, Farbe, Styling und Pflege. Termine einfach per Telefon."
+    "description": "CrazyHair, Ihr Coiffeursalon in Plasselb: Schnitt, Farbe, Styling und Pflege. Termine einfach per Telefon.",
+    "ogImageAlt": "CrazyHair, Coiffeursalon in Plasselb: eine blonde Coiffeuse mit Schere und Föhn vor einem Spiegel, mit zwei kleinen Hunden"
   },
   "header": {
     "home": "Zur Startseite von CrazyHair",

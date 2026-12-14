@@ -6,6 +6,23 @@ useHead(() => ({
   link: [...(localeHead.value.link ?? [])],
   meta: [...(localeHead.value.meta ?? [])],
 }))
+
+// Aperçu de partage (Open Graph) commun à toutes les pages. Les réseaux exigent une adresse complète
+// pour l'image : on la construit à partir du domaine visité (QA ou PRD).
+const { t } = useI18n()
+const route = useRoute()
+const origin = useRequestURL().origin
+useSeoMeta({
+  ogSiteName: 'CrazyHair',
+  ogType: 'website',
+  ogUrl: () => origin + route.path,
+  ogImage: `${origin}/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/png',
+  ogImageAlt: () => t('meta.ogImageAlt'),
+  twitterCard: 'summary_large_image',
+})
 </script>
 
 <template>
