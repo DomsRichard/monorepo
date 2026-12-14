@@ -374,7 +374,7 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 }
 .modal-close svg { width: 1.1rem; height: 1.1rem; }
 .slideshow { position: relative; grid-row: 1; grid-column: 1; min-height: 320px; aspect-ratio: 4 / 5; max-height: 78dvh; background: #f6eef3; }
-.slide { width: 100%; height: 100%; object-fit: cover; display: block; animation: slide-in .35s ease; }
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: slide-in .35s ease; }
 @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
 .slide-empty { display: grid; place-items: center; height: 100%; color: var(--accent); }
 .slide-empty svg { width: 4rem; height: 4rem; opacity: .6; }
@@ -425,10 +425,10 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .photo-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 
 @media (max-width: 780px) {
-  .service-modal { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .slideshow { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 4; max-height: 55dvh; }
-  .slide-caption { grid-column: 1; grid-row: 2; }
-  .service-detail { grid-column: 1; grid-row: 3; padding: 1.5rem 1.25rem 1.5rem; }
+  /* Téléphone : une simple colonne (photo, légende, texte), photo de hauteur fixe : elle ne peut plus recouvrir le titre */
+  .service-modal { display: flex; flex-direction: column; }
+  .slideshow { flex: none; min-height: 0; aspect-ratio: auto; height: min(100vw, 55dvh); max-height: none; }
+  .service-detail { padding: 1.5rem 1.25rem 1.5rem; }
   .modal-backdrop { padding: 0; place-items: end center; }
   .modal { max-height: 94dvh; border-radius: 22px 22px 0 0; }
   .photo-upload { grid-template-columns: 1fr; }
