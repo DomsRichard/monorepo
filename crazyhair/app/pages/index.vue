@@ -113,7 +113,7 @@ const openIcon = computed(() => services.find((s) => s.key === openService.value
       </FeatureCard>
       <FeatureCard icon="phone" :heading="t('info.booking')">
         <span class="card-lines">{{ t('info.bookingText') }}</span>
-        <a class="card-link" :href="`tel:${SALON.phone.tel}`"><AppIcon name="phone" />{{ SALON.phone.display }}</a>
+        <CallButton variant="link" />
       </FeatureCard>
     </section>
     <SalonMap />

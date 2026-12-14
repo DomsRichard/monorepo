@@ -5,7 +5,8 @@
 // petite fenêtre « Écrire un message » / « Appeler quand même ».
 import { SALON } from '~/utils/salon'
 
-withDefaults(defineProps<{ variant?: 'big' | 'small' }>(), { variant: 'big' })
+// big / small : bouton rose ; link : simple lien « 079 … » (carte Rendez-vous)
+const props = withDefaults(defineProps<{ variant?: 'big' | 'small' | 'link' }>(), { variant: 'big' })
 const { t, locale } = useI18n()
 
 // Même clé que la carte des horaires : une seule requête pour toute la page
@@ -60,7 +61,11 @@ function writeMessage() {
 
 <template>
   <span class="call-wrap" :class="variant">
+    <a v-if="props.variant === 'link'" class="card-link" :href="`tel:${SALON.phone.tel}`" @click="onClick">
+      <AppIcon name="phone" />{{ SALON.phone.display }}
+    </a>
     <a
+      v-else
       class="btn btn-call"
       :class="[variant, { 'btn-outline': closed }]"
       :href="`tel:${SALON.phone.tel}`"
