@@ -12,6 +12,39 @@ useSeoMeta({
   ogDescription: () => t('meta.description'),
 })
 
+// Fiche du salon pour Google (données structurées schema.org « HairSalon ») :
+// nom, adresse, téléphone, image et horaires lus dans la base à chaque affichage.
+const { locale } = useI18n()
+const origin = useRequestURL().origin
+const { data: hoursLd } = await useFetch('/api/structured-data', { key: 'structured-data' })
+const [postalCode, ...locality] = SALON.address.city.split(' ')
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    // « < » échappé : le texte ne peut jamais fermer la balise <script> par accident
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'HairSalon',
+      name: 'CrazyHair',
+      description: t('meta.description'),
+      url: `${origin}${locale.value === 'de' ? '/' : `/${locale.value}`}`,
+      image: `${origin}/og-image.png`,
+      telephone: SALON.phone.tel,
+      inLanguage: locale.value === 'de' ? 'de-CH' : 'fr-CH',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SALON.address.street,
+        postalCode,
+        addressLocality: locality.join(' '),
+        addressRegion: 'FR',
+        addressCountry: 'CH',
+      },
+      hasMap: directionsUrl,
+      ...(hoursLd.value?.openingHoursSpecification.length ? hoursLd.value : {}),
+    }).replace(/</g, '\\u003c'),
+  }],
+}))
+
 const tips = computed(() => ['t1', 't2', 't3', 't4'].map((key) => t(`tips.${key}`)))
 
 const services = [
