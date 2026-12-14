@@ -23,6 +23,9 @@ useSeoMeta({
   ogImageAlt: () => t('meta.ogImageAlt'),
   twitterCard: 'summary_large_image',
 })
+
+// Preuve de propriété pour la Google Search Console (code public, propriété https://crazyhair.upweb.ch/)
+useHead({ meta: [{ name: 'google-site-verification', content: '9xueH0U75UF5rroCQSoad90RQSQdovzGf3KPnDzTYY8' }] })
 </script>
 
 <template>
