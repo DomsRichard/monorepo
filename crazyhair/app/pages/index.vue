@@ -63,6 +63,8 @@ const workCountOf = (key: ServiceKey) => photosOf(key).filter((p) => p.kind === 
 
 // Prestation ouverte dans la fenêtre
 const openService = ref<ServiceKey | null>(null)
+// « Écrire un message » depuis la fenêtre d'une prestation : on la ferme pour montrer le formulaire
+watch(useState('contact-request', () => 0), () => (openService.value = null))
 const openIcon = computed(() => services.find((s) => s.key === openService.value)?.icon ?? 'scissors')
 </script>
 

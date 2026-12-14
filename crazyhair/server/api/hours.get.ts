@@ -36,6 +36,22 @@ export default defineEventHandler(async () => {
   const current = todayRanges.find((r) => r.open <= time && time < r.close)
   const next = todayRanges.find((r) => time < r.open)
 
+  // Prochaine ouverture (60 jours max), vacances et jours fériés compris : pour le bouton « Appeler »
+  const rangesOn = (date: string) => {
+    const ex = exceptions.find((e) => fromDbDate(e.startDate) <= date && date <= fromDbDate(e.endDate))
+    const src = ex ?? byDay.get(isoWeekday(date))
+    return src ? rangesOf(src) : []
+  }
+  let nextOpen: { date: string; time: string } | null = null
+  for (let i = 0; i <= 60 && !current && !nextOpen; i++) {
+    const date = addDays(today, i)
+    const r = rangesOn(date).find((x) => i > 0 || time < x.open)
+    if (r) nextOpen = { date, time: r.open }
+  }
+  // Fermé aujourd'hui à cause d'une exception (vacances, férié…) : son libellé, pour l'expliquer
+  const todayException = exceptions.find((e) => fromDbDate(e.startDate) <= today && today <= fromDbDate(e.endDate))
+  const closedLabel = !current && todayException && !rangesOf(todayException).length ? (todayException.label || null) : null
+
   const upcoming = exceptions
     .filter((e) => fromDbDate(e.startDate) > sunday)
     .slice(0, 3)
@@ -49,7 +65,14 @@ export default defineEventHandler(async () => {
   return {
     configured: true,
     days,
-    now: { open: !!current, until: current?.close ?? null, opensAt: current ? null : (next?.open ?? null) },
+    now: {
+      open: !!current,
+      until: current?.close ?? null,
+      opensAt: current ? null : (next?.open ?? null),
+      today,
+      nextOpen,
+      closedLabel,
+    },
     upcoming,
   }
 })

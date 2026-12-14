@@ -100,7 +100,15 @@
     "mapNotice": "La carte est chargée depuis Google Maps. En l'affichant, des données sont transmises à Google."
   },
   "call": {
-    "label": "Appeler"
+    "label": "Appeler",
+    "today": "aujourd'hui",
+    "tomorrow": "demain",
+    "reopen": "réouverture {when} à {time}",
+    "closedNow": "Fermé en ce moment",
+    "dialogTitle": "Le salon est fermé en ce moment",
+    "dialogText": "Laissez-moi un message : je vous recontacte dès mon retour au salon.",
+    "write": "Écrire un message",
+    "anyway": "Appeler quand même"
   },
   "hours": {
     "openUntil": "Ouvert maintenant · jusqu'à {time}",

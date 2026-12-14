@@ -204,6 +204,34 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 .btn-call-label { font-weight: 600; opacity: .9; }
 .btn-call-number { font-weight: 800; letter-spacing: .02em; }
 .btn-call.small { padding: .6rem 1.1rem; font-size: .95rem; }
+/* Salon fermé : petite ligne sous le bouton (le bouton lui-même passe en contour) */
+.call-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+.call-hint { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.call-hint .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--danger); flex: none; }
+.call-dialog {
+  width: min(92vw, 420px); padding: 0; border: 0; border-radius: 22px;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow);
+}
+.call-dialog::backdrop { background: color-mix(in srgb, #1f1020 62%, transparent); backdrop-filter: blur(3px); }
+.call-dialog-body { position: relative; display: grid; justify-items: center; gap: .35rem; padding: 2rem 1.5rem 1.5rem; text-align: center; }
+.call-dialog-icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: .35rem;
+  border-radius: 14px; background: var(--accent-soft); color: var(--accent);
+}
+.call-dialog .call-dialog-body h3 { margin: 0; font-size: 1.2rem; text-transform: none; letter-spacing: normal; color: var(--ink); }
+.call-dialog p { margin: 0; }
+.call-dialog-label { font-weight: 700; color: var(--accent); }
+.call-dialog-reopen { font-weight: 600; }
+.call-dialog-reopen::first-letter { text-transform: uppercase; } /* « Réouverture… » en début de ligne */
+.call-dialog-body > p:last-of-type { margin-top: .4rem; color: var(--muted); }
+.call-dialog-actions { display: grid; gap: .6rem; width: 100%; margin-top: 1rem; }
+.call-dialog-actions .btn { justify-content: center; justify-self: stretch; }
+.call-dialog-close {
+  position: absolute; top: .6rem; right: .6rem; display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.call-dialog-close:hover { background: var(--accent-soft); color: var(--accent); }
 .card-lines { display: block; margin-bottom: .6rem; }
 .card-link {
   display: inline-flex; align-items: center; gap: .4rem;

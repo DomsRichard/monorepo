@@ -13,6 +13,17 @@ const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
 // Formulaire replié par défaut : la plupart des clients appellent plutôt
 const open = ref(false)
 
+// « Écrire un message » depuis la fenêtre « salon fermé » du bouton Appeler :
+// on déplie le formulaire, on y défile et on place le curseur dans le premier champ
+const contactRequest = useState('contact-request', () => 0)
+watch(contactRequest, async () => {
+  open.value = true
+  await nextTick()
+  const formEl = document.getElementById('contact-form')
+  formEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  formEl?.querySelector<HTMLInputElement>('input:not([tabindex="-1"])')?.focus({ preventScroll: true })
+})
+
 async function submit() {
   // 1. Vérification côté navigateur (mêmes règles que l'API)
   const parsed = contactSchema.safeParse(form)
