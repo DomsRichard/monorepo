@@ -362,18 +362,24 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.25rem;
   background: color-mix(in srgb, #1f1020 62%, transparent); backdrop-filter: blur(3px);
 }
+.modal-frame { position: relative; width: min(100%, 980px); }
 .modal {
-  position: relative; width: min(100%, 980px); max-height: calc(100dvh - 2.5rem); overflow: auto;
+  position: relative; width: 100%; max-height: calc(100dvh - 2.5rem); overflow: auto;
   background: var(--card); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 80px rgb(0 0 0 / .35);
 }
-.service-modal { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; }
+.service-modal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
 .modal-close {
   position: absolute; top: .75rem; right: .75rem; z-index: 2; display: grid; place-items: center;
   width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; cursor: pointer;
   background: rgb(255 255 255 / .92); color: var(--ink); box-shadow: var(--shadow);
 }
 .modal-close svg { width: 1.1rem; height: 1.1rem; }
-.slideshow { position: relative; grid-row: 1; grid-column: 1; min-height: 320px; aspect-ratio: 4 / 5; max-height: 78dvh; background: #f6eef3; }
+/* Côte à côte : la photo remplit toute sa colonne (hauteur = celle du texte), et reste visible
+   (sticky) quand le texte est plus haut que l'écran, par ex. téléphone à l'horizontale */
+.slideshow {
+  position: sticky; top: 0; grid-row: 1; grid-column: 1; align-self: stretch;
+  min-height: min(320px, calc(100dvh - 2.5rem)); max-height: calc(100dvh - 2.5rem); background: #f6eef3;
+}
 .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: slide-in .35s ease; }
 @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
 .slide-empty { display: grid; place-items: center; height: 100%; color: var(--accent); }
@@ -427,9 +433,10 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
 @media (max-width: 780px) {
   /* Téléphone : une simple colonne (photo, légende, texte), photo de hauteur fixe : elle ne peut plus recouvrir le titre */
   .service-modal { display: flex; flex-direction: column; }
-  .slideshow { flex: none; min-height: 0; aspect-ratio: auto; height: min(100vw, 55dvh); max-height: none; }
+  .slideshow { position: relative; flex: none; min-height: 0; height: min(100vw, 55dvh); max-height: none; }
   .service-detail { padding: 1.5rem 1.25rem 1.5rem; }
   .modal-backdrop { padding: 0; place-items: end center; }
+  .modal-frame { width: 100%; }
   .modal { max-height: 94dvh; border-radius: 22px 22px 0 0; }
   .photo-upload { grid-template-columns: 1fr; }
   .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1rem; }

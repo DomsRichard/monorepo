@@ -65,10 +65,12 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <Transition name="modal">
       <div v-if="service" class="modal-backdrop" @click.self="emit('close')">
-        <div class="modal service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+        <!-- Cadre : la croix reste en place pendant que le contenu (.modal) défile -->
+        <div class="modal-frame" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
           <button ref="closeBtn" class="modal-close" type="button" :aria-label="t('services.close')" @click="emit('close')">
             <AppIcon name="close" />
           </button>
+          <div class="modal service-modal">
 
           <!-- Diaporama -->
           <div class="slideshow" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
@@ -102,6 +104,7 @@ onBeforeUnmount(() => {
               <p>{{ t('services.cta') }}</p>
               <CallButton />
             </div>
+          </div>
           </div>
         </div>
       </div>
