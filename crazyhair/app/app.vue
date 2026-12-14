@@ -2,9 +2,11 @@
 // Attributs de langue de la page (<html lang="fr-CH">, liens hreflang vers l'autre langue)
 const localeHead = useLocaleHead()
 useHead(() => ({
-  htmlAttrs: { lang: localeHead.value.htmlAttrs.lang },
+  // translate="no" + « notranslate » : le navigateur ne propose pas de traduire la page.
+  // Le site existe déjà en DE et FR ; une traduction automatique donnait des absurdités (« Do » → « Faire »).
+  htmlAttrs: { lang: localeHead.value.htmlAttrs.lang, translate: 'no' },
   link: [...(localeHead.value.link ?? [])],
-  meta: [...(localeHead.value.meta ?? [])],
+  meta: [...(localeHead.value.meta ?? []), { name: 'google', content: 'notranslate' }],
 }))
 
 // Aperçu de partage (Open Graph) commun à toutes les pages. Les réseaux exigent une adresse complète
