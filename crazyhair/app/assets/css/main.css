@@ -149,7 +149,7 @@ main.wrap { flex: 1; padding-block: 1rem 3rem; }
   background: var(--accent-soft); color: var(--accent);
 }
 .card h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
-.card p { margin: 0; color: var(--muted); }
+.card p, .card-body { margin: 0; color: var(--muted); }
 
 /* ---------- Formulaire de contact ---------- */
 .contact {

@@ -8,6 +8,8 @@ defineProps<{ icon: IconName; heading: string }>()
   <article class="card">
     <div class="card-icon"><AppIcon :name="icon" /></div>
     <h3>{{ heading }}</h3>
-    <p><slot /></p>
+    <!-- <div> et non <p> : le contenu peut contenir des blocs (la fenêtre <dialog> du bouton Appeler),
+         interdits dans un <p> : le navigateur casserait la page (« hydration mismatch ») -->
+    <div class="card-body"><slot /></div>
   </article>
 </template>

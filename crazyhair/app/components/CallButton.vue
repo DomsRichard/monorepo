@@ -60,7 +60,7 @@ function writeMessage() {
 </script>
 
 <template>
-  <span class="call-wrap" :class="variant">
+  <div class="call-wrap" :class="variant">
     <a v-if="props.variant === 'link'" class="card-link" :href="`tel:${SALON.phone.tel}`" @click="onClick">
       <AppIcon name="phone" />{{ SALON.phone.display }}
     </a>
@@ -98,5 +98,5 @@ function writeMessage() {
         </button>
       </div>
     </dialog>
-  </span>
+  </div>
 </template>
