@@ -1,6 +1,6 @@
 {
   "name": "crazyhair",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@11.29.1",
@@ -19,6 +19,7 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@sentry/nuxt": "^11.27.0",
     "dotenv": "^18.0.10",
     "nodemailer": "^10.6.6",
     "nuxt": "^4.6.4",

@@ -254,6 +254,10 @@
       "title": "Empfänger und Bekanntgabe ins Ausland",
       "text": "Die Nachrichten werden in einer Datenbank auf dem Server gespeichert, auf dem diese Website betrieben wird. Bei jeder neuen Nachricht wird zudem eine Benachrichtigung über Gmail (Google) versendet; Google kann Daten auch in den USA bearbeiten. Die Karte (Google Maps) wird erst geladen, wenn Sie auf «Karte anzeigen» klicken; erst dann werden Daten wie Ihre IP-Adresse an Google übermittelt. Dasselbe gilt für den Link «Route planen»."
     },
+    "errors": {
+      "title": "Meldung technischer Fehler",
+      "text": "Tritt auf der Website ein technischer Fehler auf, wird ein Bericht an den Dienst Sentry (Functional Software Inc., Server in der Europäischen Union) gesendet, damit ich ihn beheben lassen kann. Dieser Bericht enthält nur technische Angaben (betroffene Seite, Browsertyp, Fehlerbeschreibung), ohne Ihre IP-Adresse, ohne Cookies und ohne den Inhalt Ihrer Nachrichten."
+    },
     "retention": {
       "title": "Aufbewahrung",
       "text": "Ich bewahre Ihre Nachricht so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist, und lösche sie danach."

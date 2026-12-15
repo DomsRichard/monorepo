@@ -6,7 +6,15 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   // nuxt-auth-utils : session admin dans un cookie chiffré (clé : variable NUXT_APP_SECRET)
-  modules: ['@nuxtjs/i18n', 'nuxt-auth-utils'],
+  // @sentry/nuxt : signale les erreurs (serveur + navigateur), config dans sentry.*.config.ts
+  modules: ['@nuxtjs/i18n', 'nuxt-auth-utils', '@sentry/nuxt/module'],
+
+  sentry: {
+    // Pas d'envoi des source maps pour l'instant (il faudrait un jeton SENTRY_AUTH_TOKEN au build)
+    sourcemaps: { upload: false, injectDebugIds: false },
+    release: { create: false }, // pas de jeton au build : pas de « release » créée côté Sentry
+    telemetry: false,
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -49,6 +57,9 @@ export default defineNuxtConfig({
       appVersion: pkg.version,
       // Commit Git exact, fourni par le pipeline (variable NUXT_PUBLIC_APP_COMMIT, voir Dockerfile)
       appCommit: 'dev',
+      // Adresse publique (pas un secret) du projet Sentry : variable NUXT_PUBLIC_SENTRY_DSN.
+      // Vide = Sentry désactivé (en local par exemple)
+      sentry: { dsn: '' },
     },
   },
 })

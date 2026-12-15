@@ -12,7 +12,7 @@ useSeoMeta({
   robots: 'noindex', // page utile aux visiteurs, inutile dans Google
 })
 
-const sections = ['data', 'purpose', 'recipients', 'retention', 'cookies', 'rights'] as const
+const sections = ['data', 'purpose', 'recipients', 'errors', 'retention', 'cookies', 'rights'] as const
 </script>
 
 <template>

@@ -254,6 +254,10 @@
       "title": "Destinataires et communication à l'étranger",
       "text": "Les messages sont enregistrés dans une base de données sur le serveur qui héberge ce site. À chaque nouveau message, une notification est en outre envoyée via Gmail (Google) ; Google peut aussi traiter des données aux États-Unis. La carte (Google Maps) n'est chargée que si vous cliquez sur « Afficher la carte » ; ce n'est qu'à ce moment que des données comme votre adresse IP sont transmises à Google. Il en va de même pour le lien « Itinéraire »."
     },
+    "errors": {
+      "title": "Signalement des erreurs techniques",
+      "text": "Si une erreur technique se produit sur le site, un rapport est envoyé au service Sentry (Functional Software Inc., serveurs dans l'Union européenne) pour pouvoir la corriger. Ce rapport contient uniquement des informations techniques (page concernée, type de navigateur, description de l'erreur), sans votre adresse IP, sans cookies et sans le contenu de vos messages."
+    },
     "retention": {
       "title": "Conservation",
       "text": "Je conserve votre message aussi longtemps que nécessaire pour traiter votre demande, puis je le supprime."
