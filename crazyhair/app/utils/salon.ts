@@ -3,8 +3,8 @@
 export const SALON = {
   name: 'Crazy Hair',
   phone: {
-    display: '079 445 89 61', // affiché aux visiteurs (format suisse habituel)
-    tel: '+41794458961', // lien tel: international : marche aussi depuis un téléphone étranger
+    display: '026 419 09 19', // affiché aux visiteurs (format suisse habituel)
+    tel: '+41264190919', // lien tel: international : marche aussi depuis un téléphone étranger
   },
   address: {
     street: 'Farnera 15',

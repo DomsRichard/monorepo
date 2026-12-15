@@ -18,7 +18,8 @@ useSeoMeta({
   ogSiteName: 'CrazyHair',
   ogType: 'website',
   ogUrl: () => origin + route.path,
-  ogImage: `${origin}/og-image.png`,
+  // ?v=… : à changer quand l'image change, sinon WhatsApp & co gardent l'ancienne en cache
+  ogImage: `${origin}/og-image.png?v=2`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageType: 'image/png',
